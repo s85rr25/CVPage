@@ -148,6 +148,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .intro{left:24px;bottom:110px}.top{padding:14px 16px}.prog{left:16px;right:16px;bottom:22px}
   .doc{padding:6px 20px 24px}.doc h2{font-size:30px;margin-top:12px}
 }
+@media (min-width:801px){
+  body.pr .panel{left:auto;right:32px;transform:translateX(calc(100% + 48px))}
+  body.pr .panel.on{transform:none}
+  .map,.hint{transition:opacity .4s}
+  body.pr .map,body.pr .hint{opacity:0;pointer-events:none}
+}
 @media (prefers-reduced-motion:reduce){.panel,.media img{transition:none}}
 </style>
 </head>
@@ -341,9 +347,11 @@ const frameAt = t => { const p = curve.getPointAt(t), f = curve.getTangentAt(t);
 STOPS.forEach((s,i) => {
   s.t = T0 + (T1-T0)*i/(N-1);
   const { p, f, r } = frameAt(s.t);
-  s.P = p; s.fwd = f; s.right = r;
-  s.F = p.clone().addScaledVector(r, 4.3); s.F.y = 1.85;
-  s.C = p.clone().addScaledVector(r, -.6); s.C.y = 1.65;
+  /* exhibits alternate sides of the track; s.right always points toward the exhibit */
+  s.side = i % 2 ? -1 : 1;
+  s.P = p; s.fwd = f; s.right = r.clone().multiplyScalar(s.side);
+  s.F = p.clone().addScaledVector(s.right, 4.3); s.F.y = 1.85;
+  s.C = p.clone().addScaledVector(s.right, -.6); s.C.y = 1.65;
   s.visual = s.photos.length > 0 || !!s.art;
 });
 
@@ -753,11 +761,22 @@ function docHTML(s){
   const head = `<h2>${s.title}</h2>${s.role ? `<p class="role">${escA(s.role)}</p>` : ''}${s.when ? `<p class="when">${escA(s.when)}</p>` : ''}`;
   return e && e.top ? `${head}${embed}${s.html}${links}` : `${head}${s.html}${links}${embed}`;
 }
+let flipT = 0;
 function showPanel(i){
   if (i === shown) return;
   shown = i;
   if (i < 0) { panel.classList.remove('on'); typer = null; return; }
-  const s = STOPS[i];
+  const s = STOPS[i], wantRight = s.side < 0 && innerWidth > 800;
+  if (wantRight !== document.body.classList.contains('pr')) {
+    /* the panel moves to the side opposite the exhibit: slide it out, swap sides, slide it back in */
+    const swap = () => { panel.style.transition = 'none'; document.body.classList.toggle('pr', wantRight); void panel.offsetWidth; panel.style.transition = ''; };
+    if (panel.classList.contains('on')) {
+      panel.classList.remove('on'); clearTimeout(flipT);
+      flipT = setTimeout(() => { if (shown !== i) return; swap(); shown = -2; showPanel(i); }, 560);
+      return;
+    }
+    swap();
+  }
   panel.classList.add('on');
   $('ptab').textContent = s.file.split('/').pop();
   $('crumb').textContent = 'sherry-shen / ' + s.file.split('/').join(' / ');
@@ -882,7 +901,15 @@ function stopLook(s, wide){ if (!s.visual) return null; return s.F.clone().addSc
   camera.position.copy(camPos); camera.lookAt(look);
   camLight.position.copy(camPos); camLight.position.y += .8;
   moon.position.set(camPos.x - 14, 28, camPos.z - 4); moon.target.position.set(camPos.x, 0, camPos.z - 12);
-  if (sc && sc.visual) stopLight.position.lerp(tmp.copy(sc.F).setY(3.4), 1 - Math.exp(-dt*3));
+  if (sc && sc.visual) {
+    if (!sc.L) {
+      /* hang the light a little toward the viewer, and dim it when blossoms sit close to it so they don't blow out */
+      sc.L = sc.F.clone().lerp(sc.C, .3).setY(3.2);
+      let d2 = Infinity; for (const [x,y,z] of flowers) d2 = Math.min(d2, (x-sc.L.x)**2 + (y-sc.L.y)**2 + (z-sc.L.z)**2);
+      sc.Li = 16*Math.min(1, Math.max(.12, d2/9));
+    }
+    stopLight.position.lerp(sc.L, 1 - Math.exp(-dt*3)); stopLight.intensity += (sc.Li - stopLight.intensity)*(1 - Math.exp(-dt*3));
+  }
 
   /* falling petals, wrapped around the camera, pushed by mouse wind */
   const wind = mx*2.2 + .25;
