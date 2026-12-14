@@ -129,11 +129,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #lb .x:hover,#lb .nav:hover{color:var(--ink)}
 #lb .nav{font:12px var(--mono);color:var(--muted)}
 
+.intro .touch{display:none}
+@media (pointer:coarse){.intro .kb{display:none}.intro .touch{display:inline}.top kbd{display:none}}
 @media (max-width:800px){
-  .panel{left:10px;right:10px;width:auto;top:auto;height:50vh;bottom:58px;transform:translateY(calc(100% + 70px))}
+  .panel{left:8px;right:8px;width:auto;top:auto;height:53svh;bottom:70px;border-radius:12px;transform:translateY(calc(100% + 70px))}
+  .pbar{height:34px}.ptab{height:34px}.dots{display:none}.crumb{display:none}
+  .doc p{font-size:17px;line-height:1.5}.doc .role{font-size:17px}.doc .when{font-size:14px}
+  .doc li,.doc dd{font-size:16px}.doc dl{grid-template-columns:1fr;gap:4px}.doc dd{margin-bottom:14px}
+  .doc .links{font-size:12.5px;gap:10px 18px}
+  .pfoot button{padding:8px 4px}
+  .intro h1{font-size:clamp(48px,15vw,72px)}.intro p{font-size:19px;max-width:none;margin-top:16px}.intro .go{margin-top:18px}
+  .top .btn{padding:7px 10px}
+  .stopdot{width:11px;height:11px;margin-left:-5.5px;top:-5px}
+  .stopdot::after{content:"";position:absolute;inset:-12px}
+  .end{right:24px;left:24px;bottom:110px}.end h2{font-size:40px}
+  #lb{padding:16px}#lb img{max-width:100%;max-height:70svh}#lb .cap{flex-wrap:wrap;justify-content:center;gap:10px 18px;text-align:center}
   .map,.hint,.chap,.chapname{display:none}
   .intro{left:24px;bottom:110px}.top{padding:14px 16px}.prog{left:16px;right:16px;bottom:22px}
-  .doc{padding:8px 20px 24px}.crumb{padding:10px 20px 0}.doc h2{font-size:32px}
+  .doc{padding:6px 20px 24px}.doc h2{font-size:30px;margin-top:12px}
 }
 @media (prefers-reduced-motion:reduce){.panel,.media img{transition:none}}
 </style>
@@ -153,7 +166,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div class="intro" id="intro">
   <h1>Sherry Shen</h1>
   <p>Product, data science, and the communities I build. Walk through it.</p>
-  <p class="go">Scroll to walk <b>↓</b><br>Arrow keys jump between stops</p>
+  <p class="go"><span class="kb">Scroll to walk <b>↓</b><br>Arrow keys jump between stops</span><span class="touch">Swipe up to walk <b>↑</b><br>Tap a dot below to jump to a stop</span></p>
 </div>
 
 <section class="panel" id="panel" aria-live="polite">
@@ -206,10 +219,7 @@ const STOPS = [
 
 { ch:1, file:'work/capital-one.md', title:'Capital One', role:'Product Consultant (Contract)', when:'Feb – Jul 2026, Berkeley',
   html:`<p>Big companies often can’t say where a number came from. I worked on an internal enterprise ML tool that answers it automatically, mapping data lineage down to individual elements.</p>
-<p>I ran the SDLC for it, keeping data science, engineering, IT and business stakeholders aligned around one product roadmap, and presented our solutions to every level of management. By coordinating the delivery of an ML inference utility and testing it through A/B experiments, we took data coverage to 99% and removed manual column mapping from pipelines that carry more than 56 billion lineage events.</p>
-<p>The deck below is our midsemester deliverable, covering the research behind element-level lineage and the three designs we weighed.</p>`,
-  links:[['Open the deck in Google Slides','https://docs.google.com/presentation/d/1_9AfPp4wrcav-3gGMvLwFuWHltQthrW8OUOXKxlb6mE/edit?usp=sharing']],
-  embed:{ kind:'iframe', src:'https://docs.google.com/presentation/d/1_9AfPp4wrcav-3gGMvLwFuWHltQthrW8OUOXKxlb6mE/embed?start=false&loop=false', title:'Capital One midsemester deck', ratio:'16/9.6' },
+<p>I ran the SDLC for it, keeping data science, engineering, IT and business stakeholders aligned around one product roadmap, and presented our solutions to every level of management. By coordinating the delivery of an ML inference utility and testing it through A/B experiments, we took data coverage to 99% and removed manual column mapping from pipelines that carry more than 56 billion lineage events.</p>`,
   art:'lineage' },
 
 { ch:1, file:'work/national-geographic.md', title:'National Geographic Society', role:'Data Science Researcher', when:'Jan – May 2026, Berkeley',
@@ -228,9 +238,7 @@ const STOPS = [
 
 { ch:1, file:'work/pwc.md', title:'PwC', role:'Technical Product Manager Intern', when:'Jun – Aug 2024, Hong Kong',
   html:`<p>Security teams drown in threat feeds. I turned more than 20,000 of them into a risk-prioritisation framework, so clients could plan before an attack instead of after one.</p>
-<p>I synthesised three threat-intelligence reports into mitigation roadmaps for enterprise clients, then stress-tested their strategies against 10 real-world APT attack patterns, validating 85% coverage of the MITRE ATT&amp;CK framework.</p>
-<p>One of my deliverables was a threat actor profile of Scattered Spider, the group behind the 2023 MGM Resorts and Caesars attacks. It covers who they are, how they get in, and how likely they are to target a Hong Kong financial client.</p>`,
-  links:[['Scattered Spider threat profile (PDF)','assets/research/scattered-spider-threat-profile.pdf']],
+<p>I synthesised three threat-intelligence reports into mitigation roadmaps for enterprise clients, then stress-tested their strategies against 10 real-world APT attack patterns, validating 85% coverage of the MITRE ATT&amp;CK framework.</p>`,
   art:'matrix' },
 
 { ch:2, file:'projects/policy-impact-predictor.md', title:'Policy Impact Predictor', role:'1st Place, Datathon for Social Good at Berkeley', when:'Nov 2025',
@@ -310,7 +318,8 @@ const V = THREE.Vector3;
 const BG = 0x07060A;
 const canvas = document.getElementById('gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+const PHONE = matchMedia('(max-width: 800px)').matches || matchMedia('(pointer: coarse)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio, PHONE ? 1.35 : 1.75));
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.25;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
@@ -382,7 +391,7 @@ grid.position.set(0, .004, -PATH_Z/2); grid.material.transparent = true; grid.ma
 /* lights */
 scene.add(new THREE.HemisphereLight(0x9a7d96, 0x0b0709, 1.1));
 const moon = new THREE.DirectionalLight(0xd6dcff, 1.9); moon.position.set(-8, 14, 6); scene.add(moon, moon.target);
-moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048); moon.shadow.bias = -.0004; moon.shadow.normalBias = .03; moon.shadow.radius = 4;
+moon.castShadow = true; moon.shadow.mapSize.set(PHONE ? 1024 : 2048, PHONE ? 1024 : 2048); moon.shadow.bias = -.0004; moon.shadow.normalBias = .03; moon.shadow.radius = 4;
 Object.assign(moon.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 90 });
 const stopLight = new THREE.PointLight(0xF2AEBB, 16, 16, 1.4); scene.add(stopLight);
 const camLight = new THREE.PointLight(0xffe7ee, 10, 12, 1.6); scene.add(camLight);
@@ -483,7 +492,7 @@ const spr = (() => { const cv = document.createElement('canvas'); cv.width = cv.
   const gr = g.createRadialGradient(32,32,0,32,32,32); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.45,'rgba(255,255,255,.55)'); gr.addColorStop(1,'rgba(255,255,255,0)');
   g.fillStyle = gr; g.fillRect(0,0,64,64); return new THREE.CanvasTexture(cv); })();
 /* falling petals around the camera */
-const NF = 650;
+const NF = PHONE ? 320 : 650;
 const fall = new THREE.InstancedMesh(looseGeo, blossomMat, NF);
 const fst = [...Array(NF)].map(() => ({ p: new V((R()-.5)*26, R()*8, -R()*30), r: new THREE.Euler(R()*6, R()*6, R()*6), sp: .35 + R()*.5, sw: R()*6 }));
 { const c = new THREE.Color(); for (let i = 0; i < NF; i++) { c.copy(pinks[(R()*pinks.length)|0]); fall.setColorAt(i, c); } }
@@ -849,11 +858,11 @@ canvas.addEventListener('click', e => { const u = pickPhoto(e); if (u) openLB(u.
 let target = 0, sNow = 0;
 const onScroll = () => target = scrollY/(UNIT*innerHeight);
 addEventListener('scroll', onScroll, { passive: true });
-function resize(){ renderer.setSize(innerWidth, innerHeight, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); sizeScroller(); onScroll(); }
+function resize(){ renderer.setSize(innerWidth, innerHeight, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth/innerHeight; camera.fov = camera.aspect < .8 ? 66 : 50; camera.updateProjectionMatrix(); sizeScroller(); onScroll(); }
 addEventListener('resize', resize); resize();
 
 const clock = new THREE.Clock(), camPos = new V(0, 8, 8), look = new V(0, 0, -6), want = new V(), wantLook = new V(), tmp = new V(), o3 = new THREE.Object3D();
-function stopLook(s, wide){ if (!s.visual) return null; return s.F.clone().addScaledVector(s.fwd, wide ? 1.55 : 0).setY(wide ? 1.85 : 1.1); }
+function stopLook(s, wide){ if (!s.visual) return null; return s.F.clone().addScaledVector(s.fwd, wide ? 1.55 : 0).setY(wide ? 1.85 : (innerWidth/innerHeight < .8 ? .05 : 1.1)); }
 (function tick(){
   const dt = Math.min(clock.getDelta(), .5), time = clock.elapsedTime, k = 1 - Math.exp(-dt*4.2);
   sNow += (target - sNow)*k;
