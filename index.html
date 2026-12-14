@@ -1,285 +1,921 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sherry Shen, Data Scientist and Product Manager. UC Berkeley Data Science and Economics. ML at Capital One, geospatial research at National Geographic, AI products at MIIDO.">
-    <meta name="keywords" content="Sherry Shen, data science, product manager, UC Berkeley, machine learning">
-    <meta name="author" content="Sherry Shen">
-    <link rel="canonical" href="https://sherryshenzl.com/">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Sherry Shen | Home">
-    <meta property="og:description" content="Data Scientist and Product Manager. I build things with data, from ML pipelines to farmer-facing AI products.">
-    <meta property="og:url" content="https://sherryshenzl.com/">
-    <meta property="og:locale" content="en_US">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Sherry Shen | Home">
-    <meta name="twitter:description" content="Data Scientist & Product Manager at UC Berkeley. ML, geospatial analytics, and human-centered products.">
-    <title>Sherry Shen | Home</title>
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css"/>
-    <link rel="stylesheet" href="assets/css/home.css"/>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <script src="assets/js/script.js" defer></script>
-    <script src="assets/js/home.js" defer></script>
-    <script src="assets/js/page-navigation.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sherry Shen, product manager and data scientist. UC Berkeley Data Science and Economics. Product at Pano AI and MIIDO, ML at Capital One, geospatial research at National Geographic.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sherry Shen">
+<meta property="og:description" content="Product, data science, and the communities I build. Walk through it.">
+<meta property="og:url" content="https://sherryshenzl.com/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://sherryshenzl.com/">
+<title>Sherry Shen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07060A;--ink:#EFEAEC;--body:#C7BFC4;--muted:#7C747A;--line:#2A2530;--panel:rgba(11,9,14,.95);--accent:#F2AEBB;--mono:'Geist Mono',ui-monospace,monospace;--serif:Newsreader,Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{background:var(--bg);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+#gl.hover{cursor:zoom-in}
+#scroller{width:1px}
+
+/* top bar */
+.top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:20px;padding:18px 32px;font:12px var(--mono);color:var(--muted);pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{color:var(--ink);text-decoration:none;font-weight:500}
+.chapname{color:var(--muted)}
+.chapname b{color:var(--accent);font-weight:400}
+.top .sp{flex:1;pointer-events:none}
+.top .btn{color:var(--ink);background:rgba(11,9,14,.8);border:1px solid var(--line);border-radius:6px;padding:6px 10px;text-decoration:none;transition:border-color .2s}
+.top .btn:hover{border-color:#51475a}
+.top kbd{font:inherit;color:var(--muted);margin-left:8px}
+
+/* intro */
+.intro{position:fixed;left:48px;bottom:130px;z-index:10;max-width:700px;pointer-events:none}
+.intro h1{font-weight:400;font-size:clamp(56px,8vw,118px);line-height:.92;letter-spacing:-.02em}
+.intro p{font-size:22px;line-height:1.4;color:var(--body);margin-top:22px;max-width:32ch}
+.intro .go{font:12px var(--mono);color:var(--muted);margin-top:26px}
+.intro .go b{color:var(--accent);font-weight:400}
+
+/* workspace panel */
+.panel{position:fixed;z-index:20;left:32px;top:66px;bottom:82px;width:min(520px,41vw);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);transform:translateX(calc(-100% - 48px));opacity:0;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.panel.on{transform:none;opacity:1}
+.pbar{display:flex;align-items:center;gap:14px;height:38px;padding:0 14px;border-bottom:1px solid var(--line);font:12px var(--mono);color:var(--muted);flex:none}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#2A252E}
+.ptab{color:var(--ink);height:38px;display:flex;align-items:center;border-bottom:1px solid var(--accent)}
+.pbar .cnt{margin-left:auto}
+.crumb{padding:12px 28px 0;font:11.5px var(--mono);color:var(--muted);flex:none}
+.doc{flex:1;overflow:auto;padding:10px 28px 32px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#2C2832 transparent}
+.doc .role{font-size:19px;line-height:1.35;color:var(--ink);margin-top:10px}
+.doc .when{font-size:15px;line-height:1.4;color:var(--muted);margin-top:2px}
+.doc .role+p:not(.when),.doc .when+p{margin-top:22px}
+.doc h2{font-weight:500;font-size:40px;line-height:1.05;letter-spacing:-.015em;margin-top:14px}
+.doc h3{font-weight:500;font-size:19px;margin-top:24px}
+.doc p{font-size:18px;line-height:1.55;color:var(--body);margin-top:14px}
+.doc em{font-style:italic;color:var(--ink)}
+.doc ul{list-style:none;margin-top:10px}
+.doc li{font-size:17px;line-height:1.45;color:var(--body);padding:8px 0;border-top:1px solid var(--line)}
+.doc dl{display:grid;grid-template-columns:128px 1fr;gap:14px 16px;margin-top:18px}
+.doc dt{font:12px/1.7 var(--mono);color:var(--muted)}
+.doc dd{font-size:17px;line-height:1.45;color:var(--body)}
+.doc .links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;font:13px var(--mono)}
+.doc a{color:var(--ink);text-decoration:none;border-bottom:1px solid #51475a;transition:color .2s,border-color .2s}
+.doc a:hover{color:var(--accent);border-color:var(--accent)}
+.media{margin-top:22px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.media.n1{grid-template-columns:1fr}
+.media figure{cursor:zoom-in}
+.media img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:4px;background:#15121a;clip-path:inset(0 0 100% 0);transition:clip-path .8s cubic-bezier(.2,.7,.2,1),filter .2s}
+.media.in img{clip-path:inset(0 0 0 0)}
+.media figure:hover img{filter:brightness(1.1)}
+.media figcaption{font-size:14px;line-height:1.35;color:var(--muted);margin-top:6px}
+.media iframe,.media video{display:block;width:100%;aspect-ratio:16/10;border:0;border-radius:4px;background:#15121a}
+.media .cap{font-size:14px;color:var(--muted);margin-top:6px}
+.pending{display:none!important}
+.caret{display:inline-block;width:.45em;height:1em;background:var(--accent);vertical-align:-.1em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pfoot{display:flex;gap:16px;align-items:center;height:32px;padding:0 14px;border-top:1px solid var(--line);font:11px var(--mono);color:var(--muted);flex:none}
+.pfoot button{color:var(--muted)}
+.pfoot button:hover{color:var(--ink)}
+.pfoot .r{margin-left:auto;display:flex;gap:16px}
+
+/* progress */
+.prog{position:fixed;left:32px;right:32px;bottom:24px;z-index:25;height:36px;font:11px var(--mono)}
+.track{position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
+.fill{position:absolute;left:0;top:0;height:1px;background:var(--accent);width:0}
+.stopdot{position:absolute;top:-4px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--bg);border:1px solid #4a434f;transition:background .3s,border-color .3s}
+.stopdot.seen{border-color:#9a7b89}
+.stopdot.on{background:var(--accent);border-color:var(--accent)}
+.chap{position:absolute;top:13px;color:var(--muted);white-space:nowrap;transition:color .3s}
+.chap:hover,.chap.on{color:var(--ink)}
+
+/* minimap */
+.map{position:fixed;top:64px;right:32px;z-index:15;width:176px;font:11px var(--mono);color:var(--muted)}
+.map svg{display:block;width:176px;height:256px;margin-top:8px}
+.map .stn{cursor:pointer}
+.map .stn:hover circle{stroke-width:2}
+.hint{position:fixed;right:32px;bottom:76px;z-index:15;font:11px/1.6 var(--mono);color:var(--muted);text-align:right}
+
+/* end */
+.end{position:fixed;right:48px;bottom:130px;z-index:12;text-align:right;opacity:0;transition:opacity .5s;pointer-events:none}
+.end.show{opacity:1;pointer-events:auto}
+.end h2{font-weight:400;font-size:56px;line-height:1}
+.end button{margin-top:18px;font:12px var(--mono);color:var(--ink);border-bottom:1px solid #51475a;padding-bottom:3px}
+.end button:hover{color:var(--accent);border-color:var(--accent)}
+
+/* index palette + lightbox */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(4,3,6,.7);display:none}
+.overlay.open{display:flex}
+#idx{justify-content:center;align-items:flex-start;padding-top:10vh}
+.pal{width:min(560px,92vw);background:#0E0C12;border:1px solid #2E2934;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pal input{width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:15px 18px;color:var(--ink);font:16px var(--serif);outline:0}
+.pal ul{list-style:none;max-height:60vh;overflow:auto;padding:6px}
+.pal li.h{font:11px var(--mono);color:var(--muted);padding:12px 12px 4px}
+.pal li.it{display:flex;justify-content:space-between;gap:16px;padding:8px 12px;border-radius:6px;cursor:pointer;font-size:17px}
+.pal li.it small{font:11px var(--mono);color:var(--muted);padding-top:4px}
+.pal li.it.sel{background:rgba(242,174,187,.09)}
+.pal mark{background:none;color:var(--accent)}
+#lb{flex-direction:column;align-items:center;justify-content:center;padding:48px}
+#lb img{max-width:min(1200px,90vw);max-height:76vh;object-fit:contain;border-radius:4px}
+#lb .cap{font:12px var(--mono);color:var(--body);margin-top:14px;display:flex;gap:24px;align-items:center}
+#lb .cap span{color:var(--muted)}
+#lb .x{position:absolute;top:20px;right:28px;font:12px var(--mono);color:var(--muted)}
+#lb .x:hover,#lb .nav:hover{color:var(--ink)}
+#lb .nav{font:12px var(--mono);color:var(--muted)}
+
+@media (max-width:800px){
+  .panel{left:10px;right:10px;width:auto;top:auto;height:50vh;bottom:58px;transform:translateY(calc(100% + 70px))}
+  .map,.hint,.chap,.chapname{display:none}
+  .intro{left:24px;bottom:110px}.top{padding:14px 16px}.prog{left:16px;right:16px;bottom:22px}
+  .doc{padding:8px 20px 24px}.crumb{padding:10px 20px 0}.doc h2{font-size:32px}
+}
+@media (prefers-reduced-motion:reduce){.panel,.media img{transition:none}}
+</style>
 </head>
 <body>
-    <div class="cursor-petal" aria-hidden="true">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#f2aebb" d="M12 2c-2 4-6 6-10 6 4 2 6 6 6 10 2-4 6-6 10-6-4-2-6-6-6-10z"/></svg>
-    </div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="scroller"></div>
 
-    <header class="header header--transparent" role="banner">
-        <nav class="nav" aria-label="Main navigation">
-            <div class="nav__container">
-                <a href="index.html" class="nav__logo">Sherry Shen</a>
-                <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" id="nav-toggle">
-                    <span class="visually-hidden">Menu</span>
-                    <span class="nav__toggle-icon" aria-hidden="true"><span></span></span>
-                </button>
-                <ul class="nav__list" id="nav-menu" role="list">
-                    <li class="nav__item"><a href="index.html" class="nav__link nav__link--active" aria-current="page">Home</a></li>
-                    <li class="nav__item"><a href="about.html" class="nav__link">About</a></li>
-                    <li class="nav__item"><a href="experience.html" class="nav__link">Experience</a></li>
-                    <li class="nav__item"><a href="projects.html" class="nav__link">Projects</a></li>
-                    <li class="nav__item"><a href="leadership.html" class="nav__link">Leadership</a></li>
-                    <li class="nav__item"><a href="skills.html" class="nav__link">Skills</a></li>
-                    <li class="nav__item"><a href="contact.html" class="nav__link">Contact</a></li>
-                </ul>
-            </div>
-        </nav>
-    </header>
+<header class="top">
+  <a class="brand" href="#" id="home">Sherry Shen</a>
+  <span class="chapname" id="chapname"></span>
+  <span class="sp"></span>
+  <button class="btn" id="openIdx">Index<kbd>⌘K</kbd></button>
+  <a class="btn" href="assets/Sherry_Shen_Resume.pdf">Résumé</a>
+</header>
 
-    <main class="main" id="main" role="main">
-        <section class="hero" aria-labelledby="hero-heading">
-            <div class="hero__video-wrap" aria-hidden="true">
-                    <div class="hero__bg" aria-hidden="true">
-                        <svg class="hero__tree" viewBox="0 0 800 800" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-                            <g class="tree-stroke">
-                                <path class="tree-branch" style="--draw-delay:0s" d="M400 740 C380 640, 390 560, 400 480" />
-                                <path class="tree-branch" style="--draw-delay:0.15s" d="M400 480 C330 480, 280 520, 230 560" />
-                                <path class="tree-branch" style="--draw-delay:0.35s" d="M400 480 C470 480, 525 520, 575 575" />
-                                <path class="tree-branch" style="--draw-delay:0.55s" d="M315 525 C300 575, 270 610, 235 640" />
-                                <path class="tree-branch" style="--draw-delay:0.75s" d="M485 525 C520 575, 555 610, 590 640" />
-                                <path class="tree-branch" style="--draw-delay:0.95s" d="M400 430 C355 380, 335 330, 330 285" />
-                                <path class="tree-branch" style="--draw-delay:1.15s" d="M400 430 C445 380, 475 330, 500 300" />
-                            </g>
-                            <g class="tree-blooms">
-                                <g class="blossom" style="--bloom-delay:1.2s">
-                                    <circle cx="230" cy="560" r="10" fill="#FDF6F9" opacity="0.95" />
-                                    <g fill="#F2AEBB">
-                                        <ellipse cx="230" cy="552" rx="8" ry="4.5" />
-                                        <ellipse cx="238" cy="556" rx="8" ry="4.5" />
-                                        <ellipse cx="236" cy="566" rx="8" ry="4.5" />
-                                        <ellipse cx="224" cy="566" rx="8" ry="4.5" />
-                                        <ellipse cx="222" cy="556" rx="8" ry="4.5" />
-                                    </g>
-                                    <g fill="#E8C4CF" opacity="0.9">
-                                        <ellipse cx="230" cy="552" rx="8" ry="4.5" />
-                                        <ellipse cx="238" cy="556" rx="8" ry="4.5" />
-                                    </g>
-                                </g>
-                                <g class="blossom" style="--bloom-delay:1.45s">
-                                    <circle cx="575" cy="575" r="10" fill="#FDF6F9" opacity="0.95" />
-                                    <g fill="#F2AEBB">
-                                        <ellipse cx="575" cy="567" rx="8" ry="4.5" />
-                                        <ellipse cx="583" cy="571" rx="8" ry="4.5" />
-                                        <ellipse cx="581" cy="581" rx="8" ry="4.5" />
-                                        <ellipse cx="569" cy="581" rx="8" ry="4.5" />
-                                        <ellipse cx="567" cy="571" rx="8" ry="4.5" />
-                                    </g>
-                                </g>
-                                <g class="blossom" style="--bloom-delay:1.75s">
-                                    <circle cx="235" cy="640" r="10" fill="#FDF6F9" opacity="0.95" />
-                                    <g fill="#E8C4CF">
-                                        <ellipse cx="235" cy="632" rx="8" ry="4.5" />
-                                        <ellipse cx="243" cy="636" rx="8" ry="4.5" />
-                                        <ellipse cx="241" cy="646" rx="8" ry="4.5" />
-                                        <ellipse cx="229" cy="646" rx="8" ry="4.5" />
-                                        <ellipse cx="227" cy="636" rx="8" ry="4.5" />
-                                    </g>
-                                </g>
-                                <g class="blossom" style="--bloom-delay:2.0s">
-                                    <circle cx="590" cy="640" r="10" fill="#FDF6F9" opacity="0.95" />
-                                    <g fill="#F2AEBB">
-                                        <ellipse cx="590" cy="632" rx="8" ry="4.5" />
-                                        <ellipse cx="598" cy="636" rx="8" ry="4.5" />
-                                        <ellipse cx="596" cy="646" rx="8" ry="4.5" />
-                                        <ellipse cx="584" cy="646" rx="8" ry="4.5" />
-                                        <ellipse cx="582" cy="636" rx="8" ry="4.5" />
-                                    </g>
-                                </g>
-                                <g class="blossom" style="--bloom-delay:2.25s">
-                                    <circle cx="330" cy="285" r="10" fill="#FDF6F9" opacity="0.95" />
-                                    <g fill="#E8C4CF">
-                                        <ellipse cx="330" cy="277" rx="8" ry="4.5" />
-                                        <ellipse cx="338" cy="281" rx="8" ry="4.5" />
-                                        <ellipse cx="336" cy="291" rx="8" ry="4.5" />
-                                        <ellipse cx="324" cy="291" rx="8" ry="4.5" />
-                                        <ellipse cx="322" cy="281" rx="8" ry="4.5" />
-                                    </g>
-                                </g>
-                                <g class="blossom" style="--bloom-delay:2.45s">
-                                    <circle cx="500" cy="300" r="10" fill="#FDF6F9" opacity="0.95" />
-                                    <g fill="#F2AEBB">
-                                        <ellipse cx="500" cy="292" rx="8" ry="4.5" />
-                                        <ellipse cx="508" cy="296" rx="8" ry="4.5" />
-                                        <ellipse cx="506" cy="306" rx="8" ry="4.5" />
-                                        <ellipse cx="494" cy="306" rx="8" ry="4.5" />
-                                        <ellipse cx="492" cy="296" rx="8" ry="4.5" />
-                                    </g>
-                                </g>
-                            </g>
-                        </svg>
-                        <div class="hero__drift-petals">
-                            <span class="hero__drift-petal" style="--left:10%;--dur:12s;--delay:0.6s;--size:14px;--opacity:0.75;--sway1:24px;--sway2:-14px;"></span>
-                            <span class="hero__drift-petal" style="--left:18%;--dur:14s;--delay:1.1s;--size:16px;--opacity:0.7;--sway1:18px;--sway2:-10px;"></span>
-                            <span class="hero__drift-petal" style="--left:26%;--dur:16s;--delay:0.2s;--size:12px;--opacity:0.62;--sway1:26px;--sway2:-18px;"></span>
-                            <span class="hero__drift-petal" style="--left:34%;--dur:13s;--delay:2.1s;--size:17px;--opacity:0.8;--sway1:20px;--sway2:-12px;"></span>
-                            <span class="hero__drift-petal" style="--left:42%;--dur:15s;--delay:0.9s;--size:13px;--opacity:0.65;--sway1:22px;--sway2:-16px;"></span>
-                            <span class="hero__drift-petal" style="--left:50%;--dur:14s;--delay:2.7s;--size:18px;--opacity:0.78;--sway1:26px;--sway2:-8px;"></span>
-                            <span class="hero__drift-petal" style="--left:58%;--dur:12s;--delay:1.6s;--size:12px;--opacity:0.6;--sway1:18px;--sway2:-20px;"></span>
-                            <span class="hero__drift-petal" style="--left:66%;--dur:16s;--delay:0.8s;--size:15px;--opacity:0.72;--sway1:24px;--sway2:-12px;"></span>
-                            <span class="hero__drift-petal" style="--left:74%;--dur:13s;--delay:2.2s;--size:17px;--opacity:0.78;--sway1:22px;--sway2:-10px;"></span>
-                            <span class="hero__drift-petal" style="--left:82%;--dur:15s;--delay:1.2s;--size:12px;--opacity:0.58;--sway1:20px;--sway2:-18px;"></span>
-                            <span class="hero__drift-petal" style="--left:90%;--dur:14s;--delay:0.4s;--size:16px;--opacity:0.74;--sway1:26px;--sway2:-14px;"></span>
-                            <span class="hero__drift-petal" style="--left:12%;--dur:16s;--delay:2.5s;--size:13px;--opacity:0.62;--sway1:18px;--sway2:-22px;"></span>
-                            <span class="hero__drift-petal" style="--left:22%;--dur:13s;--delay:1.8s;--size:18px;--opacity:0.8;--sway1:24px;--sway2:-10px;"></span>
-                            <span class="hero__drift-petal" style="--left:30%;--dur:15s;--delay:0.7s;--size:14px;--opacity:0.7;--sway1:22px;--sway2:-16px;"></span>
-                            <span class="hero__drift-petal" style="--left:46%;--dur:12s;--delay:2.0s;--size:12px;--opacity:0.6;--sway1:20px;--sway2:-18px;"></span>
-                            <span class="hero__drift-petal" style="--left:54%;--dur:16s;--delay:1.0s;--size:17px;--opacity:0.78;--sway1:26px;--sway2:-12px;"></span>
-                            <span class="hero__drift-petal" style="--left:62%;--dur:14s;--delay:2.4s;--size:13px;--opacity:0.64;--sway1:18px;--sway2:-20px;"></span>
-                            <span class="hero__drift-petal" style="--left:70%;--dur:15s;--delay:0.9s;--size:16px;--opacity:0.73;--sway1:24px;--sway2:-14px;"></span>
-                            <span class="hero__drift-petal" style="--left:78%;--dur:13s;--delay:1.7s;--size:14px;--opacity:0.69;--sway1:22px;--sway2:-18px;"></span>
-                            <span class="hero__drift-petal" style="--left:86%;--dur:16s;--delay:0.5s;--size:18px;--opacity:0.8;--sway1:26px;--sway2:-10px;"></span>
-                            <span class="hero__drift-petal" style="--left:6%;--dur:15s;--delay:2.0s;--size:13px;--opacity:0.62;--sway1:20px;--sway2:-18px;"></span>
-                            <span class="hero__drift-petal" style="--left:14%;--dur:13s;--delay:1.3s;--size:17px;--opacity:0.78;--sway1:24px;--sway2:-12px;"></span>
-                            <span class="hero__drift-petal" style="--left:24%;--dur:16s;--delay:2.6s;--size:12px;--opacity:0.6;--sway1:18px;--sway2:-22px;"></span>
-                            <span class="hero__drift-petal" style="--left:36%;--dur:14s;--delay:0.9s;--size:16px;--opacity:0.72;--sway1:22px;--sway2:-16px;"></span>
-                            <span class="hero__drift-petal" style="--left:44%;--dur:15s;--delay:2.2s;--size:14px;--opacity:0.68;--sway1:20px;--sway2:-12px;"></span>
-                            <span class="hero__drift-petal" style="--left:52%;--dur:12s;--delay:1.7s;--size:18px;--opacity:0.8;--sway1:26px;--sway2:-10px;"></span>
-                            <span class="hero__drift-petal" style="--left:60%;--dur:16s;--delay:0.6s;--size:13px;--opacity:0.62;--sway1:18px;--sway2:-20px;"></span>
-                            <span class="hero__drift-petal" style="--left:68%;--dur:14s;--delay:2.8s;--size:17px;--opacity:0.78;--sway1:24px;--sway2:-14px;"></span>
-                            <span class="hero__drift-petal" style="--left:76%;--dur:15s;--delay:1.0s;--size:12px;--opacity:0.58;--sway1:22px;--sway2:-18px;"></span>
-                            <span class="hero__drift-petal" style="--left:92%;--dur:13s;--delay:2.1s;--size:16px;--opacity:0.74;--sway1:26px;--sway2:-10px;"></span>
-                        </div>
-                    </div>
-                    <div class="hero__overlay"></div>
-            </div>
-            <div class="hero__inner hero__text-reveal">
-                <p class="hero__eyebrow">Portfolio</p>
-                <h1 id="hero-heading" class="hero__title">Hi, I'm Sherry</h1>
-                <div class="hero__subtitle-wrap">
-                    <p id="hero-role" class="hero__subtitle" aria-live="polite"></p>
-                </div>
-                <p class="hero__bio">
-                    I am a Data Science and Economics student at UC Berkeley with a 4.0 GPA. I build ML systems at Capital One, geospatial models for National Geographic, and AI-powered products for farmers at MIIDO. Originally from Hong Kong and fluent in English, Mandarin, and Cantonese, I believe code should make people's lives meaningfully better.
-                </p>
-                <div class="hero__actions">
-                    <a href="projects.html" class="btn btn--primary">View My Work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                    <a href="assets/Sherry_Shen_Resume.pdf" class="btn btn--ghost" download>Download Resume <i class="fa-solid fa-download" aria-hidden="true"></i></a>
-                </div>
-            </div>
-            <a href="#highlights" class="hero__scroll">
-                <span class="hero__scroll-petal" aria-hidden="true">🌸</span>
-                <span>Scroll</span>
-            </a>
-        </section>
+<div class="intro" id="intro">
+  <h1>Sherry Shen</h1>
+  <p>Product, data science, and the communities I build. Walk through it.</p>
+  <p class="go">Scroll to walk <b>↓</b><br>Arrow keys jump between stops</p>
+</div>
 
-        <section id="highlights" class="highlights" aria-labelledby="highlights-heading">
-            <h2 id="highlights-heading" class="visually-hidden">Highlights</h2>
-            <div class="highlights__grid reveal-stagger">
-                <article class="highlight-card glass-card reveal" data-stat="gpa">
-                    <div class="highlight-card__icon" aria-hidden="true">🌸</div>
-                    <p class="highlight-card__value"><span class="js-stat-num">0</span> GPA @ UC Berkeley</p>
-                    <p class="highlight-card__label">Academic excellence</p>
-                </article>
-                <article class="highlight-card glass-card reveal" data-stat="billions">
-                    <div class="highlight-card__icon" aria-hidden="true">🌸</div>
-                    <p class="highlight-card__value"><span class="js-stat-num">0</span> Transactions Modeled</p>
-                    <p class="highlight-card__label">Enterprise ML &amp; lineage</p>
-                </article>
-                <article class="highlight-card glass-card reveal" data-stat="farmers">
-                    <div class="highlight-card__icon" aria-hidden="true">🌸</div>
-                    <p class="highlight-card__value"><span class="js-stat-num">0</span> Farmers Served</p>
-                    <p class="highlight-card__label">MIIDO WhatsApp AI</p>
-                </article>
-                <article class="highlight-card glass-card reveal">
-                    <div class="highlight-card__icon" aria-hidden="true">🌸</div>
-                    <p class="highlight-card__value">1st Place, Cal Datathon</p>
-                    <p class="highlight-card__label">Policy Impact Predictor</p>
-                </article>
-            </div>
-        </section>
+<section class="panel" id="panel" aria-live="polite">
+  <div class="pbar"><span class="dots"><i></i><i></i><i></i></span><span class="ptab" id="ptab"></span><span class="cnt" id="pcnt"></span></div>
+  <div class="crumb" id="crumb"></div>
+  <div class="doc" id="doc"></div>
+  <div class="pfoot"><div class="r"><button id="prevB">← Prev</button><button id="nextB">Next →</button></div></div>
+</section>
 
-        <section id="education" class="education-home" aria-labelledby="education-heading">
-            <h2 id="education-heading" class="education-home__title">Education</h2>
-            <div class="education-home__grid">
-                <div class="edu-card glass-card reveal">
-                    <div class="edu-card__seal" role="img" aria-label="UC Berkeley">🐻</div>
-                    <h3>University of California, Berkeley</h3>
-                    <p class="edu-card__meta">
-                        B.A. Data Science &amp; B.S. Economics<br>
-                        Expected May 2028 · SCET Certificate
-                    </p>
-                    <p class="edu-card__gpa">GPA 4.00</p>
-                </div>
-                <div class="edu-card glass-card reveal">
-                    <h3 class="visually-hidden">Honors &amp; coursework</h3>
-                    <div class="badges" role="list">
-                        <span class="badge" role="listitem">🌸 1st Place, Cal Datathon</span>
-                        <span class="badge" role="listitem">🌸 HK Scholarship for Excellence</span>
-                        <span class="badge" role="listitem">🌸 Lyn Edinger Scholar</span>
-                        <span class="badge" role="listitem">🌸 Student of the Year, SCMP</span>
-                        <span class="badge" role="listitem">🌸 Best Analytics, CBS Model Entrepreneurship</span>
-                    </div>
-                    <p class="edu-card__meta" style="margin-bottom:var(--space-sm);font-weight:600;color:var(--plum);">Relevant coursework</p>
-                    <div class="course-tags">
-                        <span>Data 100</span>
-                        <span>CS 61A</span>
-                        <span>Econometrics</span>
-                        <span>Multivariable Calculus</span>
-                        <span>Linear Algebra</span>
-                        <span>Micro / Macro Economics</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
+<div class="map" aria-hidden="true">Map<svg id="map" viewBox="0 0 176 256"></svg></div>
+<p class="hint" id="hint">Click a hanging photo to open it<br>Move the mouse to steer the wind</p>
+<nav class="prog" aria-label="Progress"><div class="track"></div><div class="fill" id="fill"></div><div id="dots"></div></nav>
+<div class="end" id="end"><h2>End of the path.</h2><button id="restart">Walk it again ↑</button></div>
 
-    <footer class="footer" role="contentinfo">
-        <div class="footer__inner">
-            <div>
-                <p class="footer__brand">Sherry Shen</p>
-                <p class="footer__tagline">Data Science · Product · Impact</p>
-            </div>
-            <div>
-                <p class="footer__heading">Quick links</p>
-                <ul class="footer__nav-list" role="list">
-                    <li><a href="about.html" class="footer__nav-link">About</a></li>
-                    <li><a href="experience.html" class="footer__nav-link">Experience</a></li>
-                    <li><a href="projects.html" class="footer__nav-link">Projects</a></li>
-                    <li><a href="leadership.html" class="footer__nav-link">Leadership</a></li>
-                    <li><a href="skills.html" class="footer__nav-link">Skills</a></li>
-                    <li><a href="contact.html" class="footer__nav-link">Contact</a></li>
-                </ul>
-            </div>
-            <div>
-                <p class="footer__heading">Social</p>
-                <ul class="footer__social-list" role="list">
-                    <li><a href="https://www.linkedin.com/in/sherry-shen-zl/" class="footer__social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
-                    <li><a href="https://github.com/s85rr25" class="footer__social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
-                    <li><a href="mailto:sherryshenzl@berkeley.edu" class="footer__social-link" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
-                    <li><a href="https://sherryshenzl.com/" class="footer__social-link" aria-label="Website"><i class="fa-solid fa-globe" aria-hidden="true"></i></a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer__bottom">
-            <p class="footer__copyright">&copy; 2025 Sherry Shen</p>
-        </div>
-    </footer>
+<div class="overlay" id="idx"><div class="pal" role="dialog" aria-label="Index"><input id="idxIn" placeholder="Jump to…" autocomplete="off"><ul id="idxList"></ul></div></div>
+<div class="overlay" id="lb" role="dialog" aria-label="Photo"><button class="x" id="lbX">Close ✕</button><img id="lbImg" alt=""><div class="cap"><button class="nav" id="lbP">←</button><span id="lbN"></span><b id="lbC" style="font-weight:400"></b><button class="nav" id="lbF">→</button></div></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+/* ───────────────────────── content ───────────────────────── */
+const CHAPTERS = ['About', 'Work', 'Projects & research', 'Leadership & service', 'Music', 'Toolkit'];
+const STOPS = [
+{ ch:0, file:'about/hello.md', title:'Hi, I’m Sherry',
+  html:`<p>I grew up in Hong Kong and came to UC Berkeley to study Data Science and Economics, because I want to understand how people make decisions, and how systems decide who gets an opportunity.</p>
+<p>I speak English, Mandarin and Cantonese, with some French. Most of what I do sits where technology meets sociology, and I want the things I build to make someone’s day better, not just look clever in a notebook.</p>
+<p>When I am away from a keyboard, I’m usually with my marching band, playing pickleball, or knitting.</p>
+<p>This page is a walk. Each stop covers one part of the story, from the work and the projects to the communities I’ve helped build.</p>`,
+  photos:[['home/headshot.jpg','Sherry Shen'],['hobbies/02.jpg','Hong Kong, where I grew up']] },
+
+{ ch:0, file:'about/berkeley.md', title:'UC Berkeley', role:'B.A. Data Science and B.S. Economics', when:'Expected May 2028',
+  html:`<p>I’m doing a double degree in Data Science and Economics, with a 3.91 GPA so far.</p>
+<h3>Courses that shaped me</h3>
+<ul><li>Structure and Interpretation of Computer Programs (CS 61A)</li><li>Data Structures (CS 61B)</li><li>Discrete Math and Probability (CS 70)</li><li>Principles and Techniques of Data Science (Data 100)</li><li>Linear Algebra</li><li>Multivariable Calculus</li><li>Intro to Economics</li><li>Econ 100B</li></ul>
+<h3>Honours</h3>
+<ul><li>1st Place, Datathon for Social Good at Berkeley</li><li>Hong Kong Scholarship for Excellence</li><li>American Chamber of Commerce Lyn Edinger Scholar</li><li>Student of the Year, South China Morning Post</li><li>Best Analytics, Columbia Business School Model Entrepreneurship Competition</li></ul>`,
+  photos:[['education/campanile.jpg','Sather Tower, the Campanile (photo by Daderot, CC0, via Wikimedia Commons)'],['education/amcham.jpg','Receiving the AmCham Lyn Edinger scholarship'],['root/01.jpg','Our team after winning the Cal Datathon']] },
+
+{ ch:1, file:'work/pano-ai.md', title:'Pano AI', role:'Product Management Intern', when:'May – Aug 2026, San Francisco',
+  html:`<p>Pano runs an AI platform for wildfire situational awareness, used by more than 250 fire agencies and 15 utilities. Over the summer I led discovery and delivery for five of its features. I interviewed more than ten emergency dispatchers and fire managers, then turned what they told me into PRDs, user stories and roadmap tradeoffs.</p>
+<p>My main project was the Pano360 jurisdiction map, a toggleable geospatial map of wildland fire agency boundaries, so a dispatcher can see at a glance who to coordinate with when a fire threatens their area. I owned it end to end, using process mapping and workflow design to fit it into how dispatchers already work, and the map filtering I launched raised weekly engagement by 5%.</p>
+<p>For every feature I owned, I defined the success metrics and OKRs and worked with engineering to instrument telemetry in Mixpanel, so each roadmap decision rested on real usage data. Through sprint rituals, quarterly roadmapping and design reviews, I kept engineering, design and go-to-market aligned and the backlog prioritised.</p>`,
+  photos:[['pano/01.jpg','The Pano360 jurisdiction map'],['pano/02.jpg','The launch post for the map']] },
+
+{ ch:1, file:'work/capital-one.md', title:'Capital One', role:'Product Consultant (Contract)', when:'Feb – Jul 2026, Berkeley',
+  html:`<p>Big companies often can’t say where a number came from. I worked on an internal enterprise ML tool that answers it automatically, mapping data lineage down to individual elements.</p>
+<p>I ran the SDLC for it, keeping data science, engineering, IT and business stakeholders aligned around one product roadmap, and presented our solutions to every level of management. By coordinating the delivery of an ML inference utility and testing it through A/B experiments, we took data coverage to 99% and removed manual column mapping from pipelines that carry more than 56 billion lineage events.</p>
+<p>The deck below is our midsemester deliverable, covering the research behind element-level lineage and the three designs we weighed.</p>`,
+  links:[['Open the deck in Google Slides','https://docs.google.com/presentation/d/1_9AfPp4wrcav-3gGMvLwFuWHltQthrW8OUOXKxlb6mE/edit?usp=sharing']],
+  embed:{ kind:'iframe', src:'https://docs.google.com/presentation/d/1_9AfPp4wrcav-3gGMvLwFuWHltQthrW8OUOXKxlb6mE/embed?start=false&loop=false', title:'Capital One midsemester deck', ratio:'16/9.6' },
+  art:'lineage' },
+
+{ ch:1, file:'work/national-geographic.md', title:'National Geographic Society', role:'Data Science Researcher', when:'Jan – May 2026, Berkeley',
+  html:`<p>Laysan albatrosses leave Hawaiʻi as chicks and spend years crossing the North Pacific before they come home to breed. Almost nothing was known about those first years.</p>
+<p>I built a reproducible R geospatial pipeline that joined 14,050 tracking locations from 14 young albatrosses, across four cohorts, with oceanographic data. Then I analysed how their movement and habitat use changed as they grew up, using kernel utilisation distributions, centroids, displacement and a Markov chain model.</p>
+<p>In their first year the birds flew about 148,000 km each. As they matured they travelled less and moved north into cooler, more productive water. I co-authored the manuscript, now under review at <em>Proceedings of the Royal Society B</em>.</p>`,
+  links:[['Read the manuscript (PDF)','assets/research/laysan-albatross-manuscript.pdf']],
+  art:'seabird' },
+
+{ ch:1, file:'work/miido.md', title:'MIIDO', role:'Product Management Intern', when:'Nov 2025 – May 2026, Berkeley',
+  html:`<p>The original plan was to analyse farmers’ WhatsApp group chats without asking them. I pitched the CEO a different product instead, an opt-in AI advisor for Chilean farmers, where the messages they choose to send become the data. That pitch is how I moved into product.</p>
+<p>I owned the product strategy and requirements for the assistant, a five-agent system on OpenClaw with evaluations on diagnosis accuracy, and deployed the Node.js and Baileys backend that scaled it to more than 350 farmers.</p>
+<p>Behind it, I designed the MySQL schema for analysing over 10,000 messages and built a KPI dashboard for daily active users and engagement, so customer feedback turned directly into spec decisions.</p>`,
+  photos:[['miido/01.jpg','The bot’s admin console']],
+  art:'field' },
+
+{ ch:1, file:'work/pwc.md', title:'PwC', role:'Technical Product Manager Intern', when:'Jun – Aug 2024, Hong Kong',
+  html:`<p>Security teams drown in threat feeds. I turned more than 20,000 of them into a risk-prioritisation framework, so clients could plan before an attack instead of after one.</p>
+<p>I synthesised three threat-intelligence reports into mitigation roadmaps for enterprise clients, then stress-tested their strategies against 10 real-world APT attack patterns, validating 85% coverage of the MITRE ATT&amp;CK framework.</p>
+<p>One of my deliverables was a threat actor profile of Scattered Spider, the group behind the 2023 MGM Resorts and Caesars attacks. It covers who they are, how they get in, and how likely they are to target a Hong Kong financial client.</p>`,
+  links:[['Scattered Spider threat profile (PDF)','assets/research/scattered-spider-threat-profile.pdf']],
+  art:'matrix' },
+
+{ ch:2, file:'projects/policy-impact-predictor.md', title:'Policy Impact Predictor', role:'1st Place, Datathon for Social Good at Berkeley', when:'Nov 2025',
+  html:`<p>Can you predict what a law will do to students before it passes? Our team built a Python NLP pipeline that turns more than 500 pages of education legislation into a structured dataset, linking policy features to tuition and demographic data.</p>
+<p>An XGBoost model forecasts the impact at 94% accuracy under 5-fold cross-validation, and more than 1,000 Monte Carlo runs show the range of outcomes. We deployed it with Docker on AWS and presented the findings to non-technical judges in a Tableau dashboard. We took first place.</p>`,
+  links:[['Watch the demo on Loom (with captions)','https://www.loom.com/share/2e695caf0c8f4b7794b86b962f8aba6b'],['GitHub','https://github.com/andymaoo/CalDatathon2025']],
+  embed:{ kind:'iframe', src:'https://www.loom.com/embed/2e695caf0c8f4b7794b86b962f8aba6b?hide_owner=true&hide_share=true', title:'Policy Impact Predictor demo, 5 minutes', top:true },
+  art:'fan' },
+
+{ ch:2, file:'research/hash-functions-and-tracking.md', title:'Research before Berkeley', role:'Davidson College and independent research', when:'2023 – 2024',
+  html:`
+<p>In summer 2024 I worked with Professor Brittany Murray of Davidson College on a paper about ability tracking in Hong Kong’s Secondary School Places Allocation system. We argued that tracking doesn’t create inequality on its own, but deepens the gaps that already exist, and proposed a study comparing tracked and untracked classrooms.</p>
+<p>Before that, I wrote an independent research essay comparing two non-cryptographic hash functions, FNV-1a and MurmurHash3, inside real hash tables. They collided at about the same rate, around 0.37 on average, but MurmurHash3 was consistently faster, which pushes back on the idea that hash tables are O(1) for everything.</p>`,
+  links:[['Tracking paper (PDF)','assets/imgs/education/Sherry_Shen_-_SU24.pdf'],['Professor’s evaluation (PDF)','assets/imgs/education/Sherry_Shen_-_Final_Evaluation.pdf'],['Hash function essay (PDF)','assets/imgs/education/SHEN_Sherry_ComputerScience_EEFinal.pdf']] },
+
+{ ch:2, file:'projects/edupulse.md', title:'EduPulse', role:'Teacher and student communication',
+  html:`<p>When lessons moved online, a teacher asked me for a better way to stay in touch with the class while teaching. EduPulse is the real-time communication platform I built for them, used live during online lessons.</p>
+<p>Teachers sign in, start a lesson for a class, and students post questions that appear live on the teacher’s screen. The demo walks through the whole flow.</p>`,
+  embed:{ kind:'video', src:'assets/grove/media/edupulse-demo.mp4', title:'EduPulse demo, 7 minutes', top:true },
+  photos:[['@assets/grove/media/edupulse-demo.mp4','EduPulse demo']] },
+
+{ ch:3, file:'leadership/on-campus.md', title:'On campus', role:'Four roles alongside my degree',
+  html:`<h3>DataGood @ Berkeley</h3>
+<p class="when">Vice President of Finance, Project Manager</p>
+<p>A student group that does data-science consulting for nonprofits and social enterprises. I oversee the $40,000 budget and manage analytics projects across more than five teams.</p>
+<h3>International Software Product Management Association</h3>
+<p class="when">Director of Finance, Product Consultant</p>
+<p>I run the Berkeley chapter’s finances and consult on its product projects.</p>
+<h3>California Marching Band</h3>
+<p class="when">Teaching Assistant, Arrangement Committee</p>
+<p>I teach in the University of California Marching Band and help arrange the music we perform.</p>
+<h3>CS 61A Course Staff</h3>
+<p class="when">Tutor</p>
+<p>I tutor students through Structure and Interpretation of Computer Programs, Berkeley’s first computer science course.</p>`,
+  links:[['DataGood','https://www.datagood.berkeley.edu/'],['ISPMA at Berkeley','https://www.spcberkeley.org/'],['Cal Band','https://calband.berkeley.edu/'],['CS 61A','https://cs61a.org/']] },
+
+{ ch:3, file:'leadership/codehers.md', title:'CodeHers 2024', role:'Head Organizer', when:'Hong Kong',
+  html:`<p>CodeHers was a coding event for girls with more than 360 participants, workshops, guest speakers and tech exhibits, built to change who feels they belong in computer science.</p>
+<p>As head organiser I ran it end to end, from the programme and speakers to the day itself.</p>`,
+  links:[['codehershk.org','https://codehershk.org/']],
+  photos:[['project-codehers/09.jpg','The main hall'],['project-codehers/10.jpg','A workshop in progress'],['project-codehers/15.jpg','Participants']] },
+
+{ ch:3, file:'leadership/foo-bar-hackathon.md', title:'Foo Bar Hackathon 2024', role:'Reviver and Organizer', when:'Hong Kong',
+  html:`<p>My school’s annual hackathon had stopped running. I revived it and opened it to students from under-resourced communities, with Microsoft as sponsor and NGO partners alongside.</p>
+<p>It became cross-school and community-focused, with guest speakers, student exhibitions and a final round of presentations.</p>`,
+  links:[['Hackathon site','https://www.ciscscouncil.com/hackathon']],
+  photos:[['project-hackathon/06.jpg','Organisers and participants'],['project-hackathon/07.jpg','Guest speakers'],['project-hackathon/12.jpg','The winners']] },
+
+{ ch:3, file:'service/girl-code.md', title:'Girl Code', role:'President', when:'Hong Kong',
+  html:`<p>Girl Code is a student-led service group that helps marginalised communities into STEM. As president, I worked with volunteers and schoolteachers to write a year-long curriculum.</p>
+<p>Every week we taught the basics of coding to ethnic-minority children, refugees and migrant workers.</p>`,
+  photos:[['service-girlcode/04.jpg','A weekly lesson'],['service-girlcode/07.jpg','A full session']] },
+
+{ ch:4, file:'music/music.md', title:'Music', role:'Cal Band, orchestras and original scores',
+  html:`<p>Music has been the constant. I’ve played in orchestras, in symphony settings and in a rock band, and I’m a teaching assistant for the Cal Band, the University of California Marching Band.</p>
+<p>I also write original scores on Musescore and post transcriptions on SoundCloud.</p>`,
+  links:[['Musescore','https://musescore.com/zl'],['SoundCloud','https://soundcloud.com/zlll-383264983'],['Cal Band vs Stanford, 2025','https://www.youtube.com/watch?v=gVzwSnHneCw']],
+  photos:[['music/04.jpg','With the Cal Band'],['music/03.jpg','In concert'],['music/01.jpg','With the orchestra']] },
+
+{ ch:5, file:'toolkit/skills.md', title:'Toolkit', role:'What I reach for',
+  html:`<dl>
+<dt>Product Management</dt><dd>User Research, PRD Development, Product Roadmapping, NLP, A/B Testing, Figma, Agile/Scrum, Software Development Life Cycle (SDLC), UX/UI Design, Financial Modeling, System Architecture</dd>
+<dt>Technical</dt><dd>Python, SQL, R, Java, C++, MATLAB, JavaScript/TypeScript, HTML/CSS, Docker, LaTeX, Git, Spring Boot, React, Tableau, REST, Canva, Figma, Adobe Photoshop &amp; Illustrator, Microsoft Office, Jira, Confluence</dd>
+</dl>` },
+
+{ ch:5, file:'toolkit/contact.md', title:'Say hello',
+  html:`<p>Email is the fastest way to reach me.</p>`,
+  links:[['sherryshenzl@berkeley.edu','mailto:sherryshenzl@berkeley.edu'],['LinkedIn','https://www.linkedin.com/in/sherry-shen-zl/'],['GitHub','https://github.com/s85rr25'],['Résumé (PDF)','assets/Sherry_Shen_Resume.pdf']] },
+];
+STOPS.forEach(s => { s.photos ||= []; s.links ||= []; });
+const N = STOPS.length;
+
+/* ───────────────────────── scene ───────────────────────── */
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R = rng(23);
+const V = THREE.Vector3;
+const BG = 0x07060A;
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.25;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(BG);
+scene.fog = new THREE.FogExp2(BG, .036);
+const camera = new THREE.PerspectiveCamera(50, 1, .1, 220);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .42, .5, .95); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+/* path */
+const SEG = 12, K = Math.ceil(N*10/SEG) + 2;
+const ctrl = []; for (let i = 0; i <= K; i++) ctrl.push(new V(Math.sin(i*.62)*5, 0, -i*SEG));
+const curve = new THREE.CatmullRomCurve3(ctrl);
+const PATH_Z = K*SEG;
+const T0 = .045, T1 = .955;
+const frameAt = t => { const p = curve.getPointAt(t), f = curve.getTangentAt(t); f.y = 0; f.normalize(); return { p, f, r: new V(-f.z, 0, f.x) }; };
+STOPS.forEach((s,i) => {
+  s.t = T0 + (T1-T0)*i/(N-1);
+  const { p, f, r } = frameAt(s.t);
+  s.P = p; s.fwd = f; s.right = r;
+  s.F = p.clone().addScaledVector(r, 4.3); s.F.y = 1.85;
+  s.C = p.clone().addScaledVector(r, -.6); s.C.y = 1.65;
+  s.visual = s.photos.length > 0 || !!s.art;
+});
+
+/* ground, grid, path */
+const groundTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 256; const x = cv.getContext('2d');
+  x.fillStyle = '#17121a'; x.fillRect(0,0,256,256);
+  for (let i = 0; i < 2600; i++) { const v = R(); x.fillStyle = v < .5 ? `rgba(40,30,38,${.3+R()*.5})` : v < .8 ? `rgba(12,9,12,${.4+R()*.5})` : `rgba(60,70,58,${.15+R()*.25})`;
+    x.fillRect(R()*256, R()*256, 1 + R()*3, 1 + R()*3); }
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(140, 140); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; })();
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), new THREE.MeshStandardMaterial({ map: groundTex, roughness: .95 }));
+ground.receiveShadow = true;
+ground.rotation.x = -Math.PI/2; ground.position.z = -PATH_Z/2; scene.add(ground);
+const grid = new THREE.GridHelper(500, 250, 0x2f2734, 0x1a151e);
+grid.position.set(0, .004, -PATH_Z/2); grid.material.transparent = true; grid.material.opacity = .22; scene.add(grid);
+/* railroad: gravel ballast, timber sleepers, two steel rails */
+{
+  const NS = 1200, side = [];
+  for (let i = 0; i <= NS; i++) { const u = i/NS, p = curve.getPointAt(u), t = curve.getTangentAt(u); t.y = 0; t.normalize(); side.push([p, new V(-t.z, 0, t.x), t]); }
+  const gravel = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 128; const x = cv.getContext('2d');
+    x.fillStyle = '#1c181d'; x.fillRect(0,0,128,128);
+    for (let i = 0; i < 1400; i++) { const l = 18 + R()*40; x.fillStyle = `rgb(${l+4},${l},${l+3})`; x.beginPath(); x.arc(R()*128, R()*128, .6 + R()*1.8, 0, 6.28); x.fill(); }
+    const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; })();
+  const bv = [], buv = [], bi = []; let dist = 0;
+  side.forEach(([p, r], i) => { if (i) dist += p.distanceTo(side[i-1][0]);
+    bv.push(p.x + r.x*1.05, .012, p.z + r.z*1.05, p.x - r.x*1.05, .012, p.z - r.z*1.05); buv.push(0, dist/2.1, 1, dist/2.1);
+    if (i) { const a = (i-1)*2; bi.push(a, a+1, a+2, a+1, a+3, a+2); } });
+  const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.Float32BufferAttribute(bv, 3)); bg.setAttribute('uv', new THREE.Float32BufferAttribute(buv, 2)); bg.setIndex(bi); bg.computeVertexNormals();
+  const ballast = new THREE.Mesh(bg, new THREE.MeshStandardMaterial({ map: gravel, roughness: 1, side: THREE.DoubleSide })); ballast.receiveShadow = true; scene.add(ballast);
+  const L = curve.getLength(), NT = Math.floor(L/.62);
+  const ties = new THREE.InstancedMesh(new THREE.BoxGeometry(1.55, .08, .22), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .95 }), NT);
+  const o = new THREE.Object3D(), c = new THREE.Color();
+  for (let k = 0; k < NT; k++) { const u = (k + .5)/NT, p = curve.getPointAt(u), t = curve.getTangentAt(u);
+    o.position.set(p.x, .05, p.z); o.rotation.set(0, Math.atan2(t.x, t.z) + (R()-.5)*.04, 0); o.updateMatrix(); ties.setMatrixAt(k, o.matrix);
+    ties.setColorAt(k, c.setHSL(.05 + R()*.03, .25 + R()*.1, .12 + R()*.05)); }
+  ties.receiveShadow = ties.castShadow = true; scene.add(ties);
+  const steel = new THREE.MeshStandardMaterial({ color: 0x8a838a, metalness: .75, roughness: .45 });
+  const railShape = new THREE.Shape(); [[-.045,0],[.045,0],[.045,.02],[.012,.03],[.012,.085],[.032,.095],[.032,.125],[-.032,.125],[-.032,.095],[-.012,.085],[-.012,.03],[-.045,.02]].forEach(([x,y],i) => i ? railShape.lineTo(x,y) : railShape.moveTo(x,y));
+  [-.4, .4].forEach(d => {
+    const pts = side.filter((_, i) => i % 2 === 0).map(([p, r]) => new V(p.x + r.x*d, .09, p.z + r.z*d));
+    const rail = new THREE.Mesh(new THREE.ExtrudeGeometry(railShape, { steps: pts.length*2, bevelEnabled: false, extrudePath: new THREE.CatmullRomCurve3(pts) }), steel);
+    rail.castShadow = true; rail.receiveShadow = true; scene.add(rail);
+  });
+}
+
+/* lights */
+scene.add(new THREE.HemisphereLight(0x9a7d96, 0x0b0709, 1.1));
+const moon = new THREE.DirectionalLight(0xd6dcff, 1.9); moon.position.set(-8, 14, 6); scene.add(moon, moon.target);
+moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048); moon.shadow.bias = -.0004; moon.shadow.normalBias = .03; moon.shadow.radius = 4;
+Object.assign(moon.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 90 });
+const stopLight = new THREE.PointLight(0xF2AEBB, 16, 16, 1.4); scene.add(stopLight);
+const camLight = new THREE.PointLight(0xffe7ee, 10, 12, 1.6); scene.add(camLight);
+
+/* petal + flower geometry (same blossom as the workspace preview) */
+function petalShape(){
+  const s = new THREE.Shape();
+  s.moveTo(0,0); s.bezierCurveTo(.5,.2,.62,.75,.36,1.0); s.quadraticCurveTo(.18,1.08,0,.9);
+  s.quadraticCurveTo(-.18,1.08,-.36,1.0); s.bezierCurveTo(-.62,.75,-.5,.2,0,0); return s;
+}
+function petalGeo(seg){ const g = new THREE.ShapeGeometry(petalShape(), seg); const p = g.attributes.position;
+  const col = [];
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, .35*y*y - .16*x*x);
+    const k = Math.min(1, y/.55); col.push(.78 + .22*k, .42 + .56*k, .52 + .46*k); }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); return g; }
+const flowerGeo = (() => { const parts = []; for (let i = 0; i < 5; i++) { const g = petalGeo(3); g.rotateX(-Math.PI/2 + .6); g.rotateY(i*Math.PI*2/5); parts.push(g); }
+  const m = mergeGeometries(parts); m.scale(.12,.12,.12); return m; })();
+const looseGeo = (() => { const g = petalGeo(4); g.translate(0,-.5,0); g.scale(.075,.075,.075); return g; })();
+const blossomMat = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: .6, side: THREE.DoubleSide, emissive: 0x4a1a2a, emissiveIntensity: .35 });
+const pinks = ['#F2AEBB','#F7C6D0','#FFE3E9','#E58FA5','#D97C93'].map(h => new THREE.Color(h));
+
+/* trees: tapered branches + clusters of 5-petal flowers */
+const segs = [], flowers = [], bases = [];
+const avoid = [];
+STOPS.forEach(s => { avoid.push([s.F, 3.4]); avoid.push([s.C, 2.2]); });
+function blocked(p){ return avoid.some(([q,r]) => (p.x-q.x)**2 + (p.z-q.z)**2 < r*r); }
+function growTree(base, sc, far){
+  if (!far) bases.push([base, sc]);
+  segs.push([base.clone().setY(-.05), base.clone().setY(.4*sc), .3*sc]);
+  (function grow(p, dir, len, rad, depth){
+    const e = p.clone().addScaledVector(dir, len);
+    const mid = p.clone().lerp(e, .5).add(new V(R()-.5, (R()-.5)*.4, R()-.5).multiplyScalar(len*.16));
+    segs.push([p, mid, rad], [mid, e, rad*.74]);
+    if (depth <= 1) {
+      /* blossoms fill a rounded cloud around each outer twig, not a flat sheet */
+      const n = depth === 0 ? (far ? 4 : 7) : (far ? 2 : 4), rr = (depth === 0 ? .62 : .8)*sc;
+      for (let k = 0; k < n; k++) {
+        const u = R()*6.28, v = Math.acos(2*R()-1), d = Math.cbrt(R())*rr;
+        flowers.push([e.x + Math.sin(v)*Math.cos(u)*d, e.y + Math.cos(v)*d*.85 + .1*sc, e.z + Math.sin(v)*Math.sin(u)*d, .75 + R()*.6]);
+      }
+      if (depth === 0) return;
+    }
+    const n = depth > 3 ? 2 : (R() < .5 ? 2 : 3);
+    for (let k = 0; k < n; k++) {
+      const nd = dir.clone().applyAxisAngle(new V(R()-.5, 0, R()-.5).normalize(), .5 + R()*.45);
+      nd.y = Math.max(nd.y, depth > 3 ? .42 : .26) + (R()-.5)*.15; nd.normalize();
+      grow(e, nd, len*(.7 + R()*.16), rad*.64, depth-1);
+    }
+  })(base, new V((R()-.5)*.2, 1, (R()-.5)*.2).normalize(), 1.35*sc, .16*sc, far ? 4 : 5);
+}
+let placed = 0, tries = 0;
+while (placed < 58 && tries < 2000) {
+  tries++;
+  const t = R(), { p, f, r } = frameAt(t), side = R() < .5 ? -1 : 1;
+  const base = p.clone().addScaledVector(r, side*(2.8 + R()*7)).addScaledVector(f, (R()-.5)*4);
+  if (blocked(base) || bases.some(([b]) => b.distanceTo(base) < 3.2)) continue;
+  growTree(base, .85 + R()*.5); placed++;
+}
+/* a second, sparser ring of trees further out for depth, built the same way */
+for (let k = 0, farBases = []; k < 70; k++) {
+  const { p, r } = frameAt(R()), side = R() < .5 ? -1 : 1;
+  const base = p.clone().addScaledVector(r, side*(12 + R()*14));
+  if (farBases.some(b => b.distanceTo(base) < 3)) continue;
+  farBases.push(base); growTree(base, 1.1 + R()*.5, true);
+}
+{ // branches
+  const g = new THREE.CylinderGeometry(.7, 1, 1, 9, 1); g.translate(0, .5, 0);
+  const mesh = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .92 }), segs.length);
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  const bark = new THREE.Color(); segs.forEach((_, i) => mesh.setColorAt(i, bark.setHSL(.95 + R()*.04, .18 + R()*.08, .13 + R()*.07)));
+  const up = new V(0,1,0), q = new THREE.Quaternion(), m = new THREE.Matrix4(), s = new V(), d = new V();
+  segs.forEach(([a,b,r], i) => { d.subVectors(b,a); const L = d.length(); q.setFromUnitVectors(up, d.normalize()); m.compose(a, q, s.set(r, L, r)); mesh.setMatrixAt(i, m); });
+  scene.add(mesh);
+}
+{ // flowers
+  const mesh = new THREE.InstancedMesh(flowerGeo, blossomMat, flowers.length); mesh.castShadow = true;
+  const o = new THREE.Object3D(), c = new THREE.Color();
+  flowers.forEach(([x,y,z,sc], i) => { o.position.set(x,y,z); o.rotation.set(R()*6.28, R()*6.28, R()*6.28); o.scale.setScalar(sc); o.updateMatrix(); mesh.setMatrixAt(i, o.matrix);
+    c.copy(pinks[(R()*pinks.length)|0]).multiplyScalar(.85 + R()*.25); mesh.setColorAt(i, c); });
+  scene.add(mesh);
+}
+{ // fallen petals on the ground
+  const NG = 4200, mesh = new THREE.InstancedMesh(looseGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: .85, side: THREE.DoubleSide, emissive: 0x2a0e18, emissiveIntensity: .35 }), NG);
+  mesh.receiveShadow = true;
+  const o = new THREE.Object3D(), c = new THREE.Color();
+  for (let i = 0; i < NG; i++) {
+    let x, z;
+    if (R() < .75) { const [b, sc] = bases[(R()*bases.length)|0]; const a = R()*6.28, rr = Math.sqrt(R())*3.2*sc; x = b.x + Math.cos(a)*rr; z = b.z + Math.sin(a)*rr; }
+    else { const { p, r } = frameAt(R()); const off = (R() < .5 ? -1 : 1)*(.4 + R()*1.4); x = p.x + r.x*off; z = p.z + r.z*off; }
+    o.position.set(x, .02, z); o.rotation.set(-Math.PI/2 + (R()-.5)*.4, 0, R()*6.28); o.scale.setScalar(.8 + R()*.6); o.updateMatrix();
+    mesh.setMatrixAt(i, o.matrix); c.copy(pinks[(R()*pinks.length)|0]).multiplyScalar(.55 + R()*.3); mesh.setColorAt(i, c);
+  }
+  scene.add(mesh);
+}
+
+/* soft round sprite for glowing points */
+const spr = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d');
+  const gr = g.createRadialGradient(32,32,0,32,32,32); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.45,'rgba(255,255,255,.55)'); gr.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0,0,64,64); return new THREE.CanvasTexture(cv); })();
+/* falling petals around the camera */
+const NF = 650;
+const fall = new THREE.InstancedMesh(looseGeo, blossomMat, NF);
+const fst = [...Array(NF)].map(() => ({ p: new V((R()-.5)*26, R()*8, -R()*30), r: new THREE.Euler(R()*6, R()*6, R()*6), sp: .35 + R()*.5, sw: R()*6 }));
+{ const c = new THREE.Color(); for (let i = 0; i < NF; i++) { c.copy(pinks[(R()*pinks.length)|0]); fall.setColorAt(i, c); } }
+scene.add(fall);
+
+/* stop markers: pulsing ring on the ground under each visual */
+const rings = STOPS.map(s => { const m = new THREE.Mesh(new THREE.RingGeometry(.34,.37,48), new THREE.MeshBasicMaterial({ color: 0xF2AEBB, transparent: true, side: THREE.DoubleSide }));
+  m.rotation.x = -Math.PI/2; m.position.set(s.F.x, .03, s.F.z); scene.add(m); return m; });
+
+/* hanging photos */
+const loader = new THREE.TextureLoader();
+const photos = [];
+const stringMat = new THREE.LineBasicMaterial({ color: 0x8a7480, transparent: true, opacity: .6 });
+STOPS.forEach((s, si) => {
+  const n = s.photos.length;
+  s.photos.forEach(([src, cap], k) => {
+    const g = new THREE.Group();
+    const along = (k - (n-1)/2)*(n > 3 ? 1.28 : 1.6) - (n > 3 ? .35 : 0) + (s.art ? 1.5 : 0);
+    g.position.copy(s.F).addScaledVector(s.fwd, -along).addScaledVector(s.right, (k%2 ? .35 : -.2));
+    g.position.y = 1.95 + (k%2 ? -.18 : .12);
+    g.lookAt(s.C.x, g.position.y, s.C.z);
+    const sway = new THREE.Group(); g.add(sway);
+    const frame = new THREE.Mesh(new THREE.PlaneGeometry(1,1), new THREE.MeshStandardMaterial({ color: 0xE9E1E4, roughness: .7 })); frame.castShadow = true;
+    const pic = new THREE.Mesh(new THREE.PlaneGeometry(1,1), new THREE.MeshBasicMaterial({ color: 0x1a1620 }));
+    pic.position.z = .004; frame.scale.set(1.4+.08, 1.05+.08, 1); pic.scale.set(1.4, 1.05, 1);
+    sway.add(frame, pic);
+    pic.userData = { si, k };
+    scene.add(g);
+    photos.push({ g, sway, pic, frame, src, si, k, ph: R()*6.28, requested: false });
+  });
+});
+function loadPhoto(o){
+  o.requested = true;
+  if (o.src.startsWith('@')) {
+    /* a screen hanging in the trees that plays the demo, muted and looping */
+    const v = document.createElement('video'); v.src = o.src.slice(1); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
+    v.addEventListener('loadedmetadata', () => { v.currentTime = 20;
+      const tex = new THREE.VideoTexture(v); tex.colorSpace = THREE.SRGBColorSpace;
+      const a = v.videoWidth / v.videoHeight, h = 1.15, w = h*a;
+      o.pic.material = new THREE.MeshBasicMaterial({ map: tex, color: 0xc4c4c4, toneMapped: false });
+      o.pic.scale.set(w, h, 1); o.frame.material = new THREE.MeshStandardMaterial({ color: 0x141116, roughness: .4, metalness: .3 }); o.frame.scale.set(w+.1, h+.1, 1);
+      const top = h/2 + .05, sx = w*.38;
+      o.sway.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([new V(-sx,top,0), new V(-sx,3.6,0), new V(sx,top,0), new V(sx,3.6,0)]), stringMat)); });
+    o.video = v; return;
+  }
+  loader.load('assets/grove/img/sm/' + o.src, tex => {
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const a = tex.image.width / tex.image.height, h = a < 1 ? 1.3 : 1.05, w = Math.min(h*a, 1.55);
+    o.pic.material = new THREE.MeshBasicMaterial({ map: tex, color: 0xb4b4b4, toneMapped: false });
+    o.pic.scale.set(w, h, 1); o.frame.scale.set(w+.08, h+.08, 1);
+    const top = h/2 + .04, sx = w*.38;
+    const sg = new THREE.BufferGeometry().setFromPoints([new V(-sx,top,0), new V(-sx,3.6,0), new V(sx,top,0), new V(sx,3.6,0)]);
+    o.sway.add(new THREE.LineSegments(sg, stringMat));
+  });
+}
+
+/* data artefacts for the work stops */
+const ptsMat = (size, color, op=1) => new THREE.PointsMaterial({ size, map: spr, color, transparent: true, opacity: op, depthWrite: false, blending: THREE.AdditiveBlending });
+const arts = [];
+function makeArt(kind){
+  const g = new THREE.Group(), upd = [];
+  if (kind === 'lineage') {
+    /* glossy nodes joined by curved tubes, with records flowing along them */
+    const layers = [3,4,5,4,3], nodes = [];
+    layers.forEach((n,li) => { for (let k = 0; k < n; k++) nodes.push({ li, v: new V(-1.3 + li*.65, (k-(n-1)/2)*.42, (R()-.5)*.7) }); });
+    const curves = [];
+    nodes.forEach(a => { const nx = nodes.filter(b => b.li === a.li+1); for (let j = 0; j < 2 && nx.length; j++) { const b = nx[(R()*nx.length)|0].v;
+      const m = a.v.clone().lerp(b, .5); m.z += (R()-.5)*.35; m.y += (R()-.5)*.12; curves.push(new THREE.QuadraticBezierCurve3(a.v, m, b)); } });
+    const tubeMat = new THREE.MeshStandardMaterial({ color: 0xF2AEBB, emissive: 0x7a3345, emissiveIntensity: .5, roughness: .35, transparent: true, opacity: .55 });
+    g.add(new THREE.Mesh(mergeGeometries(curves.map(c => new THREE.TubeGeometry(c, 20, .012, 6))), tubeMat));
+    const nodeMat = new THREE.MeshPhysicalMaterial({ color: 0xFFE3E9, emissive: 0xF2AEBB, emissiveIntensity: .35, roughness: .2, clearcoat: 1, clearcoatRoughness: .1 });
+    const nm = new THREE.InstancedMesh(new THREE.SphereGeometry(.075, 24, 16), nodeMat, nodes.length);
+    const o = new THREE.Object3D(); nodes.forEach((n,i) => { o.position.copy(n.v); o.scale.setScalar(.8 + n.li%2*.35); o.updateMatrix(); nm.setMatrixAt(i, o.matrix); });
+    nm.castShadow = true; g.add(nm);
+    const P = 60, pe = [...Array(P)].map(() => [curves[(R()*curves.length)|0], R()]);
+    const pm = new THREE.InstancedMesh(new THREE.SphereGeometry(.024, 10, 8), new THREE.MeshBasicMaterial({ color: 0xFFF0F3 }), P); g.add(pm);
+    upd.push(dt => { pe.forEach((e,i) => { e[1] = (e[1] + dt*.3) % 1; o.position.copy(e[0].getPoint(e[1])); o.scale.setScalar(1); o.updateMatrix(); pm.setMatrixAt(i, o.matrix); }); pm.instanceMatrix.needsUpdate = true; });
+  }
+  if (kind === 'seabird') {
+    /* a Laysan albatross: sooty upper wings, white underwings and body, pink bill, dynamic soaring on a loop with a trail of tracking fixes */
+    const bird = new THREE.Group(); bird.rotation.order = 'YXZ';
+    const prof = [[0,-.46],[.035,-.4],[.085,-.24],[.112,-.05],[.108,.12],[.08,.27],[.066,.34],[.078,.42],[.07,.5],[.035,.56],[0,.575]].map(([r,y]) => new THREE.Vector2(r, y));
+    const bodyGeo = new THREE.LatheGeometry(prof, 24); bodyGeo.rotateX(Math.PI/2);
+    const white = new THREE.MeshStandardMaterial({ color: 0xC9C3C4, roughness: .8 });
+    const sooty = new THREE.MeshStandardMaterial({ color: 0x3a3234, roughness: .75, side: THREE.BackSide });
+    const under = new THREE.MeshStandardMaterial({ color: 0xBDB6B8, roughness: .8, side: THREE.FrontSide });
+    const body = new THREE.Mesh(bodyGeo, white); body.castShadow = true; bird.add(body);
+    /* dark back saddle */
+    const saddle = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12, 0, Math.PI*2, 0, Math.PI*.42), new THREE.MeshStandardMaterial({ color: 0x3a3234, roughness: .75 }));
+    saddle.scale.set(.1, .1, .36); saddle.position.set(0, .012, -.04); bird.add(saddle);
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(.018, 10, 8), new THREE.MeshStandardMaterial({ color: 0x1a1416, roughness: .3 }));
+    [-1,1].forEach(sd => { const e = eye.clone(); e.position.set(.055*sd, .03, .44); bird.add(e); });
+    const bill = new THREE.Mesh(new THREE.ConeGeometry(.026, .19, 12), new THREE.MeshStandardMaterial({ color: 0xE6A1B0, roughness: .4 }));
+    bill.rotation.x = Math.PI/2; bill.position.set(0, .0, .64); bird.add(bill);
+    const wing = new THREE.Shape(); wing.moveTo(.06,.11); wing.bezierCurveTo(.45,.17,.98,.11,1.45,-.03); wing.bezierCurveTo(1.08,-.08,.55,-.04,.06,-.15); wing.lineTo(.06,.11);
+    const wGeo = new THREE.ShapeGeometry(wing, 16); wGeo.rotateX(Math.PI/2);
+    { const p = wGeo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i); p.setY(i, .07*x - .055*x*x); } wGeo.computeVertexNormals(); }
+    const wings = [1,-1].map(side => { const piv = new THREE.Group(), m = new THREE.Group();
+      const top = new THREE.Mesh(wGeo, sooty); top.position.y = .006; const bot = new THREE.Mesh(wGeo, under);
+      top.castShadow = true; m.add(top, bot); m.scale.x = side; piv.add(m); bird.add(piv); return piv; });
+    const tail = new THREE.Shape(); tail.moveTo(-.075,0); tail.lineTo(.075,0); tail.lineTo(.03,-.13); tail.lineTo(-.03,-.13); tail.lineTo(-.075,0);
+    const tGeo = new THREE.ShapeGeometry(tail); tGeo.rotateX(Math.PI/2);
+    const tm = new THREE.Mesh(tGeo, new THREE.MeshStandardMaterial({ color: 0x3a3234, side: THREE.DoubleSide })); tm.position.z = -.4; bird.add(tm);
+    bird.scale.setScalar(.95); g.add(bird);
+    const TN = 160, tp = new Float32Array(TN*3), tc = new Float32Array(TN*3), tg = new THREE.BufferGeometry();
+    tg.setAttribute('position', new THREE.BufferAttribute(tp,3)); tg.setAttribute('color', new THREE.BufferAttribute(tc,3));
+    g.add(new THREE.Points(tg, new THREE.PointsMaterial({ size: .07, map: spr, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
+    const at = t => new V(Math.cos(t)*1.5, Math.sin(2*t)*.32, Math.sin(t)*.8);
+    let t = 0, acc = 0, head0 = 0; for (let i = 0; i < TN; i++) { const p = at(-i*.035); tp.set([p.x,p.y,p.z], i*3); }
+    upd.push(dt => {
+      t += dt*.4; const p = at(t), v = at(t + .01).sub(p);
+      bird.position.copy(p); bird.rotation.y = Math.atan2(v.x, v.z);
+      bird.rotation.x = -Math.atan2(v.y, Math.hypot(v.x, v.z));
+      bird.rotation.z += (-.5 + Math.sin(2*t)*.18 - bird.rotation.z)*Math.min(1, dt*3);
+      const burst = Math.max(0, Math.sin(t*1.3) - .75)*4, flap = Math.sin(t*14)*.22*burst + .04;
+      wings[0].rotation.z = flap; wings[1].rotation.z = -flap;
+      acc += dt; if (acc > .05) { acc = 0; head0 = (head0 + 1) % TN; tp.set([p.x, p.y, p.z], head0*3); }
+      for (let i = 0; i < TN; i++) { const age = ((head0 - i) % TN + TN) % TN, f = Math.pow(1 - age/TN, 1.8); tc[i*3] = .95*f; tc[i*3+1] = .66*f; tc[i*3+2] = .72*f; }
+      tg.attributes.position.needsUpdate = tg.attributes.color.needsUpdate = true;
+    });
+  }
+  if (kind === 'fan') {
+    /* Monte Carlo fan chart: 120 scenario paths, a shaded 10th to 90th percentile band, and the median as a glowing tube */
+    const L = 120, S = 50, seg = [], paths = [], X = j => -1.4 + 2.8*j/S;
+    for (let l = 0; l < L; l++) { let y = -.75; const z = (R()-.5)*.08, path = []; for (let j = 0; j <= S; j++) { if (j) y += .022 + (R()-.5)*.15; path.push(new V(X(j), y, z)); } paths.push(path); }
+    for (let j = 0; j < S; j++) paths.forEach(path => seg.push(path[j], path[j+1]));
+    const fg = new THREE.BufferGeometry().setFromPoints(seg);
+    g.add(new THREE.LineSegments(fg, new THREE.LineBasicMaterial({ color: 0xF2AEBB, transparent: true, opacity: .18, blending: THREE.AdditiveBlending, depthWrite: false })));
+    const q = (j, f) => { const ys = paths.map(p => p[j].y).sort((a,b) => a-b); return ys[Math.floor(f*(L-1))]; };
+    const band = [], idx = [];
+    for (let j = 0; j <= S; j++) { band.push(X(j), q(j,.1), -.06, X(j), q(j,.9), -.06); if (j) { const a = (j-1)*2; idx.push(a, a+2, a+1, a+1, a+2, a+3); } }
+    const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.Float32BufferAttribute(band, 3)); bg.setIndex(idx);
+    g.add(new THREE.Mesh(bg, new THREE.MeshBasicMaterial({ color: 0xF2AEBB, transparent: true, opacity: .14, side: THREE.DoubleSide, depthWrite: false })));
+    const medCurve = new THREE.CatmullRomCurve3([...Array(S+1).keys()].map(j => new V(X(j), q(j,.5), .06)));
+    const tube = new THREE.TubeGeometry(medCurve, S*2, .018, 8);
+    g.add(new THREE.Mesh(tube, new THREE.MeshStandardMaterial({ color: 0xFFE3E9, emissive: 0xF2AEBB, emissiveIntensity: .9, roughness: .3 })));
+    const axis = new THREE.BufferGeometry().setFromPoints([new V(-1.45,-.95,0), new V(1.45,-.95,0), new V(-1.45,-.95,0), new V(-1.45,1.05,0)]);
+    g.add(new THREE.LineSegments(axis, new THREE.LineBasicMaterial({ color: 0x6a5866 })));
+    let t = 0; upd.push(dt => { t = (t + dt) % 10; const j = Math.min(S, Math.floor(t/4*S)); fg.setDrawRange(0, j*L*2); bg.setDrawRange(0, j*6); tube.setDrawRange(0, j*2*8*6); });
+  }
+  if (kind === 'field') {
+    /* a tilled bed with 350 seedlings, one per farmer */
+    const bed = new THREE.Group(); g.add(bed); bed.position.y = -.6;
+    const soil = new THREE.MeshStandardMaterial({ color: 0x2a1f1c, roughness: 1 });
+    const base = new THREE.Mesh(new THREE.BoxGeometry(2.9, .14, 2.9), soil); base.receiveShadow = true; bed.add(base);
+    const rows = 14, ridge = new THREE.InstancedMesh(new THREE.CylinderGeometry(.07, .07, 2.8, 8, 1, false, 0, Math.PI), new THREE.MeshStandardMaterial({ color: 0x35281f, roughness: 1 }), rows);
+    const o = new THREE.Object3D();
+    for (let r = 0; r < rows; r++) { o.position.set(0, .07, (r/(rows-1) - .5)*2.6); o.rotation.set(0, 0, Math.PI/2); o.scale.set(1,1,1); o.updateMatrix(); ridge.setMatrixAt(r, o.matrix); }
+    ridge.receiveShadow = true; bed.add(ridge);
+    const leaf = petalGeo(3); leaf.scale(.07, .1, .07);
+    const l1 = leaf.clone().rotateX(-1.0).translate(0, .16, 0), l2 = leaf.clone().rotateX(-1.0).rotateY(Math.PI).translate(0, .16, 0);
+    const stem = new THREE.CylinderGeometry(.006, .009, .17, 5); stem.translate(0, .085, 0);
+    [l1, l2, stem].forEach(x => { x.deleteAttribute('uv'); if (x.attributes.color) x.deleteAttribute('color'); });
+    const sprout = mergeGeometries([stem, l1, l2]);
+    const sm = new THREE.InstancedMesh(sprout, new THREE.MeshStandardMaterial({ color: 0x8fa886, roughness: .6, side: THREE.DoubleSide }), 350);
+    const per = 25, c = new THREE.Color();
+    for (let i = 0; i < 350; i++) { const r = i % rows, k = Math.floor(i/rows);
+      o.position.set(((k + .5)/per - .5)*2.7 + (R()-.5)*.03, .13, (r/(rows-1) - .5)*2.6); o.rotation.set((R()-.5)*.2, R()*6.28, (R()-.5)*.2); o.scale.setScalar(.8 + R()*.6); o.updateMatrix();
+      sm.setMatrixAt(i, o.matrix); c.setHSL(.28 + R()*.05, .22 + R()*.1, .42 + R()*.12); sm.setColorAt(i, c); }
+    sm.castShadow = true; bed.add(sm);
+    bed.rotation.x = .45;
+    upd.push(dt => bed.rotation.y += dt*.1);
+  }
+  if (kind === 'matrix') {
+    /* an ATT&CK-style grid of glass tiles: 85% lit as covered, the rest dark */
+    const C = 14, Rw = 9, total = C*Rw, lit = Math.round(total*.85), order = [...Array(total).keys()].sort(() => R()-.5), on = new Set(order.slice(0, lit));
+    const box = new THREE.BoxGeometry(.15,.15,.05);
+    const a = new THREE.InstancedMesh(box, new THREE.MeshPhysicalMaterial({ color: 0xF2AEBB, emissive: 0xF2AEBB, emissiveIntensity: .35, roughness: .25, clearcoat: 1 }), lit);
+    const b = new THREE.InstancedMesh(box, new THREE.MeshPhysicalMaterial({ color: 0x1d181c, roughness: .15, metalness: .4, clearcoat: 1, transparent: true, opacity: .8 }), total - lit);
+    const o = new THREE.Object3D(); let ia = 0, ib = 0; const depth = [];
+    for (let i = 0; i < total; i++) { const covered = on.has(i); o.position.set(((i%C)-(C-1)/2)*.185, (Math.floor(i/C)-(Rw-1)/2)*.185, covered ? .02 : -.02); o.scale.set(1,1, covered ? 1.6 : 1); o.updateMatrix();
+      covered ? a.setMatrixAt(ia++, o.matrix) : b.setMatrixAt(ib++, o.matrix); }
+    a.castShadow = b.castShadow = true; g.add(a, b);
+    let t = 0; upd.push(dt => { t += dt; g.rotation.y = Math.sin(t*.4)*.25; });
+  }
+  return { g, upd };
+}
+STOPS.forEach(s => { if (!s.art) return; const a = makeArt(s.art); const holder = new THREE.Group(); holder.position.copy(s.F).addScaledVector(s.fwd, s.photos.length ? 1.6 : 0); holder.position.y = 2;
+  holder.lookAt(s.C.x, 2, s.C.z); holder.add(a.g); scene.add(holder); arts.push(a); });
+
+/* ───────────────────────── scroll → walk ───────────────────────── */
+const INTRO = 1.3, TRAV = 1, DWELL = 1.6, END = 1.2, UNIT = .9;
+const STEP = TRAV + DWELL, TOTAL = INTRO + N*STEP + END;
+const scroller = document.getElementById('scroller');
+const sizeScroller = () => scroller.style.height = (TOTAL*UNIT*innerHeight + innerHeight) + 'px';
+const sFor = i => INTRO + i*STEP + TRAV + DWELL*.25;
+const goTo = i => scrollTo({ top: sFor(Math.max(0, Math.min(N-1, i)))*UNIT*innerHeight, behavior: 'smooth' });
+const ss = (a,b,x) => { const t = Math.min(Math.max((x-a)/(b-a),0),1); return t*t*(3-2*t); };
+function stateAt(s){
+  if (s < INTRO) return { t: 0, lift: 1 - ss(0, INTRO, s), cur: -1, wC: 0, wP: 0, panel: -1, end: false };
+  const s2 = s - INTRO, i = Math.floor(s2/STEP);
+  if (i >= N) { const e = s2 - N*STEP, last = STOPS[N-1].t; return { t: last + (.995-last)*ss(0, END, e), lift: 0, cur: N, wC: 0, wP: 1 - ss(0,.5,e), panel: e < .45 ? N-1 : -1, end: e > .5 }; }
+  const local = s2 - i*STEP;
+  if (local < TRAV) {
+    const f = ss(0, 1, local/TRAV), t0 = i === 0 ? 0 : STOPS[i-1].t;
+    return { t: t0 + (STOPS[i].t - t0)*f, lift: 0, cur: i, wC: ss(.5, 1, f), wP: i > 0 ? 1 - ss(0, .5, f) : 0, panel: f > .55 ? i : i-1, end: false };
+  }
+  return { t: STOPS[i].t, lift: 0, cur: i, wC: 1, wP: 0, panel: i, end: false };
+}
+
+/* ───────────────────────── HUD ───────────────────────── */
+const $ = id => document.getElementById(id);
+const dotsEl = $('dots');
+dotsEl.innerHTML = STOPS.map((s,i) => `<button class="stopdot" style="left:${sFor(i)/TOTAL*100}%" data-i="${i}" title="${s.title}" aria-label="${s.title}"></button>`).join('') +
+  CHAPTERS.map((c,ci) => { const i = STOPS.findIndex(s => s.ch === ci); return `<button class="chap" data-i="${i}" data-ch="${ci}" style="left:${sFor(i)/TOTAL*100}%;transform:translateX(-4px)">${c}</button>`; }).join('');
+dotsEl.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) goTo(+b.dataset.i); });
+const stopDots = [...dotsEl.querySelectorAll('.stopdot')], chapBtns = [...dotsEl.querySelectorAll('.chap')];
+
+const mapEl = $('map');
+const MW = 176, MH = 256, mp = p => [MW/2 + p.x*4.2, 18 + (-p.z/PATH_Z)*(MH - 34)];
+{
+  const f2 = v => v.toFixed(1), pts = curve.getSpacedPoints(220).map(p => mp(p).map(f2).join(',')).join(' ');
+  /* terrain contours from a smooth height field */
+  const hgt = (x, y) => Math.sin(x*.045 + y*.021) + Math.sin(y*.037 - x*.028 + 1.7)*.8 + Math.sin((x + y)*.019 + .6)*.6;
+  let contours = '';
+  for (let lv = -1.6; lv <= 1.6; lv += .4) {
+    /* marching squares with interpolated edges, so the lines curve like real contours */
+    let d = ''; const G = 5, ip = (a, b) => (lv - a)/(b - a);
+    for (let y = 0; y < MH; y += G) for (let x = 0; x < MW; x += G) {
+      const h0 = hgt(x,y), h1 = hgt(x+G,y), h2 = hgt(x+G,y+G), h3 = hgt(x,y+G), e = [];
+      if ((h0 > lv) !== (h1 > lv)) e.push([x + G*ip(h0,h1), y]);
+      if ((h1 > lv) !== (h2 > lv)) e.push([x + G, y + G*ip(h1,h2)]);
+      if ((h3 > lv) !== (h2 > lv)) e.push([x + G*ip(h3,h2), y + G]);
+      if ((h0 > lv) !== (h3 > lv)) e.push([x, y + G*ip(h0,h3)]);
+      for (let k = 0; k + 1 < e.length; k += 2) d += `M${f2(e[k][0])} ${f2(e[k][1])}L${f2(e[k+1][0])} ${f2(e[k+1][1])}`;
+    }
+    contours += `<path d="${d}" stroke="${Math.abs(lv) < .01 ? '#3a3040' : '#262029'}" stroke-width="${Math.abs(lv) < .01 ? .9 : .6}" fill="none" stroke-linecap="round"/>`;
+  }
+  const trees = bases.map(([b, sc]) => { const [x, y] = mp(b); return x > 4 && x < MW-4 ? `<circle cx="${f2(x)}" cy="${f2(y)}" r="${f2(2.4*sc)}" fill="#3b2531" stroke="#6e4a5c" stroke-width=".5"/>` : ''; }).join('');
+  const firstOfChapter = new Set(CHAPTERS.map((_, ci) => STOPS.findIndex(s => s.ch === ci)));
+  const stations = STOPS.map((s, i) => { const [x, y] = mp(s.P), nm = CHAPTERS[s.ch].replace(' & service', '').replace(' & research', ''), right = x + 7 + nm.length*4.6 < MW - 4;
+    const label = firstOfChapter.has(i) ? `<text x="${f2(right ? x + 7 : x - 7)}" y="${f2(y + 2.5)}" text-anchor="${right ? 'start' : 'end'}" font-size="7.5" fill="#a59aa2" font-family="Geist Mono, monospace">${nm}</text>` : '';
+    return `<g class="stn" data-i="${i}"><title>${s.title}</title><circle class="md" cx="${f2(x)}" cy="${f2(y)}" r="2.8" fill="#0d0b10" stroke="#8a7f88" stroke-width="1.2"/>${label}</g>`; }).join('');
+  const compass = `<g transform="translate(${MW-16},20)"><circle r="8" fill="none" stroke="#3a333f"/><path d="M0 -6 L2.4 2 L0 .6 L-2.4 2Z" fill="#F2AEBB"/><text y="-10" text-anchor="middle" font-size="7" fill="#7C747A" font-family="Geist Mono, monospace">N</text></g>`;
+  const scale = `<g transform="translate(8,${MH-9})" font-size="6.5" fill="#7C747A" font-family="Geist Mono, monospace"><path d="M0 0h21M0 -2v4M21 -2v4M10.5 -1.5v3" stroke="#7C747A" stroke-width=".8"/><text x="25" y="2.3">5 m</text></g>`;
+  mapEl.innerHTML = `<rect x=".5" y=".5" width="${MW-1}" height="${MH-1}" rx="6" fill="#0c0a0f" stroke="#2A2530"/>`
+    + `<clipPath id="mclip"><rect x="1" y="1" width="${MW-2}" height="${MH-2}" rx="6"/></clipPath><g clip-path="url(#mclip)">${contours}${trees}`
+    + `<polyline points="${pts}" fill="none" stroke="#6d6470" stroke-width="4.2" stroke-dasharray=".9 2.1"/>`
+    + `<polyline points="${pts}" fill="none" stroke="#9a8f98" stroke-width="1.1"/>`
+    + `${stations}<circle id="meHalo" r="7" fill="#F2AEBB" opacity=".18"/><circle id="me" r="3.4" fill="#F2AEBB" stroke="#0c0a0f" stroke-width="1"/></g>${compass}${scale}`;
+  mapEl.closest('.map').removeAttribute('aria-hidden');
+  mapEl.addEventListener('click', e => { const g = e.target.closest('.stn'); if (g) goTo(+g.dataset.i); });
+}
+const me = mapEl.querySelector('#me'), meHalo = mapEl.querySelector('#meHalo'), mapDots = [...mapEl.querySelectorAll('.md')];
+
+/* panel with typed-in documents */
+const panel = $('panel'), doc = $('doc'), typed = new Set(), seen = new Set();
+let shown = -2, typer = null;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const caret = document.createElement('span'); caret.className = 'caret';
+const escA = s => s.replace(/&(?!amp;)/g, '&amp;');
+function docHTML(s){
+  const links = s.links.length ? `<p class="links">${s.links.map(([l,h]) => `<a href="${h}" ${h.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${l}</a>`).join('')}</p>` : '';
+  const e = s.embed;
+  const embed = !e ? '' : `<div class="media n1">${e.kind === 'video'
+    ? `<video src="${e.src}" controls preload="metadata" playsinline aria-label="${e.title}"></video>`
+    : `<iframe src="${e.src}" title="${e.title}" style="${e.ratio ? `aspect-ratio:${e.ratio}` : ''}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`}<p class="cap">${e.title}</p></div>`;
+  const head = `<h2>${s.title}</h2>${s.role ? `<p class="role">${escA(s.role)}</p>` : ''}${s.when ? `<p class="when">${escA(s.when)}</p>` : ''}`;
+  return e && e.top ? `${head}${embed}${s.html}${links}` : `${head}${s.html}${links}${embed}`;
+}
+function showPanel(i){
+  if (i === shown) return;
+  shown = i;
+  if (i < 0) { panel.classList.remove('on'); typer = null; return; }
+  const s = STOPS[i];
+  panel.classList.add('on');
+  $('ptab').textContent = s.file.split('/').pop();
+  $('crumb').textContent = 'sherry-shen / ' + s.file.split('/').join(' / ');
+  $('pcnt').textContent = `${String(i+1).padStart(2,'0')} / ${N}`;
+  doc.innerHTML = docHTML(s); doc.scrollTop = 0;
+  const q = [];
+  doc.querySelectorAll('*').forEach(el => { if (!el.closest('.media') || el.classList.contains('media')) el.classList.add('pending'); });
+  (function walk(n){ for (const c of [...n.childNodes]) {
+    if (c.nodeType === 3) { if (c.nodeValue.trim()) { q.push({ text: c, full: c.nodeValue }); c.nodeValue = ''; } }
+    else if (c.nodeType === 1) { if (c.classList.contains('media')) q.push({ media: c }); else walk(c); }
+  } })(doc);
+  typer = { q, i: 0, pos: 0, wait: .15, lines: 0 };
+  if (typed.has(i) || reduce) finishTyping();
+}
+function reveal(node){ let e = node.nodeType === 1 ? node : node.parentElement; while (e && e !== doc) { e.classList.remove('pending'); e = e.parentElement; } }
+function finishTyping(){
+  if (!typer) return;
+  for (; typer.i < typer.q.length; typer.i++) { const st = typer.q[typer.i]; if (st.media) { reveal(st.media); st.media.classList.add('in'); } else { st.text.nodeValue = st.full; reveal(st.text); } }
+  caret.remove(); typed.add(shown);
+}
+function stepTyping(dt){
+  if (!typer || typer.i >= typer.q.length) return;
+  if (typer.wait > 0) { typer.wait -= dt; return; }
+  let budget = dt*290;
+  while (budget > 0 && typer.i < typer.q.length) {
+    const st = typer.q[typer.i];
+    if (st.media) { reveal(st.media); const m = st.media; requestAnimationFrame(() => m.classList.add('in')); typer.i++; typer.wait = .2; break; }
+    if (typer.pos === 0) reveal(st.text);
+    const take = Math.min(st.full.length - typer.pos, Math.ceil(budget));
+    typer.pos += take; budget -= take; st.text.nodeValue = st.full.slice(0, typer.pos);
+    st.text.after(caret);
+    if (typer.pos >= st.full.length) { typer.i++; typer.pos = 0; typer.lines++; }
+  }
+  if (typer.i >= typer.q.length) { typed.add(shown); const me2 = typer; setTimeout(() => { if (typer === me2) caret.remove(); }, 1600); }
+}
+doc.addEventListener('click', e => {
+  const fig = e.target.closest('figure');
+  if (fig && shown >= 0) { openLB(shown, +fig.dataset.k); return; }
+  if (!e.target.closest('a')) finishTyping();
+});
+$('prevB').onclick = () => goTo(shown - 1);
+$('nextB').onclick = () => goTo(shown + 1);
+
+/* lightbox */
+let lb = null;
+function openLB(si, k){ lb = { si, k }; $('lb').classList.add('open'); drawLB(); }
+function drawLB(){ const s = STOPS[lb.si], [src, cap] = s.photos[lb.k]; $('lbImg').src = 'assets/grove/img/' + src; $('lbImg').alt = cap; $('lbC').textContent = cap; $('lbN').textContent = `${lb.k+1} / ${s.photos.length}`; }
+const closeLB = () => { $('lb').classList.remove('open'); lb = null; };
+const stepLB = d => { const n = STOPS[lb.si].photos.length; lb.k = (lb.k + d + n) % n; drawLB(); };
+$('lbX').onclick = closeLB; $('lbP').onclick = () => stepLB(-1); $('lbF').onclick = () => stepLB(1);
+$('lb').addEventListener('click', e => { if (e.target === $('lb')) closeLB(); });
+
+/* index palette */
+let sel = 0, items = [];
+function fuzzy(q, s){ if (!q) return { ok: true, h: s }; let i = 0, h = ''; const lq = q.toLowerCase(); for (const ch of s) { if (i < lq.length && ch.toLowerCase() === lq[i]) { h += `<mark>${ch}</mark>`; i++; } else h += ch; } return { ok: i === lq.length, h }; }
+function drawIdx(){
+  const q = $('idxIn').value.trim();
+  items = STOPS.map((s,i) => ({ i, s, f: fuzzy(q, s.title) })).filter(x => x.f.ok);
+  sel = Math.min(sel, Math.max(0, items.length-1));
+  let h = '', ch = -1;
+  items.forEach((x,j) => { if (x.s.ch !== ch) { ch = x.s.ch; h += `<li class="h">${CHAPTERS[ch]}</li>`; } h += `<li class="it ${j===sel?'sel':''}" data-j="${j}"><span>${x.f.h}</span><small>${x.s.file}</small></li>`; });
+  $('idxList').innerHTML = h || '<li class="h">No matches</li>';
+}
+const openIdx = () => { $('idx').classList.add('open'); $('idxIn').value = ''; sel = 0; drawIdx(); $('idxIn').focus(); };
+const closeIdx = () => $('idx').classList.remove('open');
+const pick = j => { const x = items[j]; if (x) { closeIdx(); goTo(x.i); } };
+$('openIdx').onclick = openIdx;
+$('idxIn').addEventListener('input', () => { sel = 0; drawIdx(); });
+$('idxIn').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { sel = Math.min(sel+1, items.length-1); drawIdx(); e.preventDefault(); }
+  if (e.key === 'ArrowUp') { sel = Math.max(sel-1, 0); drawIdx(); e.preventDefault(); }
+  if (e.key === 'Enter') pick(sel);
+});
+$('idxList').addEventListener('click', e => { const li = e.target.closest('[data-j]'); if (li) pick(+li.dataset.j); });
+$('idx').addEventListener('click', e => { if (e.target === $('idx')) closeIdx(); });
+
+let curStop = -1;
+addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openIdx(); return; }
+  if (e.key === 'Escape') { closeIdx(); closeLB(); return; }
+  if (lb) { if (e.key === 'ArrowLeft') stepLB(-1); if (e.key === 'ArrowRight') stepLB(1); return; }
+  if ($('idx').classList.contains('open') || e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); goTo(Math.max(shown, curStop) + 1); }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); goTo((shown >= 0 ? shown : curStop) - 1); }
+});
+$('home').onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); };
+$('restart').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+
+/* 3D photo picking */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let mx = 0, my = 0;
+const pics = photos.map(o => o.pic);
+function pickPhoto(e){ ndc.set(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight)*2+1); ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(pics)[0]; const u = h && h.distance < 14 ? h.object.userData : null; return u && !STOPS[u.si].photos[u.k][0].startsWith('@') ? u : null; }
+addEventListener('pointermove', e => { mx = e.clientX/innerWidth - .5; my = e.clientY/innerHeight - .5; if (e.target === canvas) canvas.classList.toggle('hover', !!pickPhoto(e)); });
+canvas.addEventListener('click', e => { const u = pickPhoto(e); if (u) openLB(u.si, u.k); });
+
+/* ───────────────────────── loop ───────────────────────── */
+let target = 0, sNow = 0;
+const onScroll = () => target = scrollY/(UNIT*innerHeight);
+addEventListener('scroll', onScroll, { passive: true });
+function resize(){ renderer.setSize(innerWidth, innerHeight, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); sizeScroller(); onScroll(); }
+addEventListener('resize', resize); resize();
+
+const clock = new THREE.Clock(), camPos = new V(0, 8, 8), look = new V(0, 0, -6), want = new V(), wantLook = new V(), tmp = new V(), o3 = new THREE.Object3D();
+function stopLook(s, wide){ if (!s.visual) return null; return s.F.clone().addScaledVector(s.fwd, wide ? 1.55 : 0).setY(wide ? 1.85 : 1.1); }
+(function tick(){
+  const dt = Math.min(clock.getDelta(), .5), time = clock.elapsedTime, k = 1 - Math.exp(-dt*4.2);
+  sNow += (target - sNow)*k;
+  const st = stateAt(sNow), wide = innerWidth > 800;
+  const { p } = frameAt(Math.min(st.t, .999));
+  const ahead = curve.getPointAt(Math.min(st.t + .022, 1)); ahead.y = 1.5;
+  want.set(p.x, 1.65, p.z);
+  wantLook.copy(ahead);
+  const sc = STOPS[st.cur], sp = STOPS[st.cur - 1];
+  const lc = sc && stopLook(sc, wide), lp = sp && stopLook(sp, wide);
+  const wC = lc ? st.wC : 0, wP = lp ? st.wP : 0;
+  if (lp) { wantLook.lerp(lp, wP); want.addScaledVector(sp.right, -.7*wP); }
+  if (lc) { wantLook.lerp(lc, wC); want.addScaledVector(sc.right, -.7*wC); }
+  want.y += st.lift*7; want.z += st.lift*7; wantLook.y -= st.lift*1.5;
+  wantLook.x += mx*1.4; wantLook.y -= my*.8;
+  camPos.lerp(want, 1 - Math.exp(-dt*5)); look.lerp(wantLook, 1 - Math.exp(-dt*5));
+  camera.position.copy(camPos); camera.lookAt(look);
+  camLight.position.copy(camPos); camLight.position.y += .8;
+  moon.position.set(camPos.x - 14, 28, camPos.z - 4); moon.target.position.set(camPos.x, 0, camPos.z - 12);
+  if (sc && sc.visual) stopLight.position.lerp(tmp.copy(sc.F).setY(3.4), 1 - Math.exp(-dt*3));
+
+  /* falling petals, wrapped around the camera, pushed by mouse wind */
+  const wind = mx*2.2 + .25;
+  for (let i = 0; i < NF; i++) {
+    const f = fst[i];
+    f.p.x += (wind + Math.sin(time*.8 + f.sw)*.25)*dt; f.p.y -= f.sp*dt; f.p.z += Math.cos(time*.5 + f.sw)*.12*dt;
+    f.r.x += dt*(.8 + f.sp); f.r.y += dt*.6;
+    if (f.p.y < .05) f.p.y += 7.5;
+    const rx = f.p.x - camPos.x, rz = f.p.z - camPos.z;
+    if (rx > 13) f.p.x -= 26; else if (rx < -13) f.p.x += 26;
+    if (rz > 4) f.p.z -= 34; else if (rz < -30) f.p.z += 34;
+    o3.position.copy(f.p); o3.rotation.copy(f.r); o3.updateMatrix(); fall.setMatrixAt(i, o3.matrix);
+  }
+  fall.instanceMatrix.needsUpdate = true;
+
+  photos.forEach(o => {
+    const dist = o.g.position.distanceTo(camPos);
+    if (!o.requested && dist < 42) loadPhoto(o);
+    if (o.video) { if (dist < 16 && o.video.paused) o.video.play().catch(() => {}); else if (dist >= 16 && !o.video.paused) o.video.pause(); }
+    o.sway.rotation.z = Math.sin(time*.7 + o.ph)*.035; o.sway.rotation.y = Math.sin(time*.5 + o.ph)*.05;
+  });
+  arts.forEach(a => a.upd.forEach(f => f(dt)));
+  rings.forEach((r,i) => { const s = 1 + ((time*.55 + i*.27) % 1)*1.7; r.scale.setScalar(s); r.material.opacity = .75*(1 - (s-1)/1.7); r.visible = STOPS[i].visual; });
+
+  /* HUD */
+  showPanel(st.panel);
+  curStop = st.cur;
+  if (st.panel >= 0) seen.add(st.panel);
+  stepTyping(dt);
+  $('intro').style.opacity = 1 - ss(.15, .9, sNow);
+  $('end').classList.toggle('show', st.end);
+  $('fill').style.width = Math.min(100, sNow/TOTAL*100) + '%';
+  stopDots.forEach((d,i) => { d.classList.toggle('on', i === st.panel); d.classList.toggle('seen', seen.has(i)); });
+  const chNow = st.panel >= 0 ? STOPS[st.panel].ch : -1;
+  chapBtns.forEach(b => b.classList.toggle('on', +b.dataset.ch === chNow));
+  $('chapname').innerHTML = chNow >= 0 ? `<b>${String(chNow+1).padStart(2,'0')}</b> ${CHAPTERS[chNow]}` : '';
+  mapDots.forEach((d,i) => { d.setAttribute('fill', i === st.panel ? '#F2AEBB' : seen.has(i) ? '#5a4652' : '#0d0b10'); d.setAttribute('stroke', i === st.panel || seen.has(i) ? '#F2AEBB' : '#8a7f88'); });
+  const [x, y] = mp(camPos), cy = Math.max(6, Math.min(MH - 6, y)).toFixed(1); me.setAttribute('cx', x.toFixed(1)); me.setAttribute('cy', cy); meHalo.setAttribute('cx', x.toFixed(1)); meHalo.setAttribute('cy', cy); meHalo.setAttribute('r', (6 + Math.sin(time*3)*1.5).toFixed(1));
+
+  composer.render();
+  requestAnimationFrame(tick);
+})();
+</script>
 </body>
 </html>
